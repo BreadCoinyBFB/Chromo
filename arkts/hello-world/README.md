@@ -1,4 +1,9 @@
-ArkTS here is a syntactic subset used only to name the fixture. The classic toolchain compiles ArkTS (dynamic) via ets-loader/TypeScript transformation to JS, then es2abc -> .abc.
-  Exact flags are UNVERIFIED; check `es2abc --help` of the pinned revision (e.g. `es2abc --module --output hello.abc hello.js`).
-Run: chromo run-bytecode hello.abc   (expected: two lines of output, exit 0)
-Status: NOT yet compiled/executed by the author (no network in authoring sandbox).
+# hello-world (ArkTS-subset fixture)
+Compile and run (Termux, after building es2abc and ark_js_vm):
+
+    cp arkts/hello-world/entry.ets /tmp/entry.ts      # es2abc selects the parser by extension / --extension
+    build/es2abc --extension ts --output out.abc /tmp/entry.ts
+    build/chromo run-bytecode out.abc
+
+Expected output: `hello from the ArkTS fixture` and `fib(20)=6765`.
+Status: see docs/compatibility-and-results.md (tests/test-ark.sh reports what es2abc actually does with this file).

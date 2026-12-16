@@ -1,0 +1,10 @@
+# Looks up a global that does not exist: expected to throw a ReferenceError at runtime. Used to OBSERVE error reporting.
+.language ECMAScript
+
+.record _GLOBAL {
+}
+
+.function any func_main_0(any a0, any a1, any a2) {
+        tryldglobalbyname 0x0, "chromo_no_such_global"
+        returnundefined
+}

@@ -1,61 +1,54 @@
-# Chromo M1 — Dependency Integration Report
+# Chromo M1 — Dependency Integration Report (verified)
 
-> **STATUS: PARTLY VERIFIED (see 'Verified' section; the rest is still from memory).**
-> **STATUS (original note):** The authoring sandbox had no network access, so none of the three
-> OpenHarmony repositories were cloned or inspected. Everything under "Expected" is from the
-> author's background knowledge and **must be checked** against the pinned revision
-> (`scripts/pin-sources.sh <ref>` then read each repo's `LICENSE`, `BUILD.gn`, `bundle.json`).
+Everything below was observed on the target device (Redmi Pad 2, Termux, aarch64, Bionic, Clang 21.1.8) while building
+the pinned sources, unless marked **not verified**. The first draft of this report (written without network access) has been replaced.
 
-## Repositories
-| Repo | Role | License (expected, verify) |
+## Pinned sources (tag `OpenHarmony-v6.1-Release`, shallow clones, recorded by `scripts/pin-sources.sh`)
+| Dir under third_party/ | Repo | Commit |
 |---|---|---|
-| arkcompiler_runtime_core | Panda core: libpandabase, libpandafile (ABC format), verifier, assembler | Apache-2.0 |
-| arkcompiler_ets_runtime | JS/ArkTS engine, `ark_js_vm`, `ark_aot_compiler`, JSNApi | Apache-2.0 |
-| arkcompiler_ets_frontend | `es2abc`/es2panda (JS/TS → ABC); ets2panda for static ArkTS | Apache-2.0 |
+| arkcompiler_runtime_core | openharmony/arkcompiler_runtime_core | 66426da0babbd6ac55a9383540f585f01d7ef042 |
+| arkcompiler_ets_runtime | openharmony/arkcompiler_ets_runtime | 82df239c077f028dfbae44adb708b23e02f3ae64 |
+| arkcompiler_ets_frontend | openharmony/arkcompiler_ets_frontend | b8864e1dcb328c29ae0577ff5552e7cfbfc76acc |
+| bounds_checking_function | openharmony/third_party_bounds_checking_function | 61baa7a3eb9347efca58397d1d0504faa96d79f0 |
+| zlib (minizip sources) | openharmony/third_party_zlib | 0cf77473c9cf86828b6acce605875df81248fba5 |
+Not vendored: only the dependency reference + `arkcompiler/PINNED_REVISION`. (`openharmony/build` was cloned during investigation and is not used.)
 
-## Expected dependencies (verify)
-- Build: **GN + ninja** (OpenHarmony `build` repo, prebuilt clang/GN toolchains). Not CMake; Chromo's CMake builds only Chromo-owned code.
-- Third-party: zlib, ICU (`third_party_icu`), bounds_checking_function (securec), likely libuv, cJSON/json, possibly protobuf/openssl for tooling targets.
-- ets_runtime expects a *consistent revision* of runtime_core; frontend and runtime must match for ABC version compatibility.
+## Licensing
+- runtime_core, ets_runtime, ets_frontend: `LICENSE` present, **Apache License 2.0** (header read).
+- bounds_checking_function, third_party_zlib: `LICENSE` file present; **text not reviewed** in this milestone — review before redistribution.
+- Chromo-owned code: MIT (`LICENSE`).
 
-## Android/Termux risks (the real work for M1)
-1. **Build system**: GN files assume the OHOS tree layout (`//third_party/...`, `//build/...`). Standalone use needs a minimal GN tree or a hand-written CMake/GN wrapper. Largest unknown; may deviate from "no full OpenHarmony checkout".
-2. **Toolchain**: OHOS prebuilt toolchains are x86_64 Linux hosts; they will not run in Termux. Build in Termux with `clang`, or cross-compile on a desktop with the Android NDK (Bionic target) and copy binaries.
-3. **libc**: OHOS uses musl; Termux uses Bionic. Check for `__MUSL__` guards, `mallinfo`, `pthread_*`/`sched_*` extras, `/proc` assumptions, `memfd`/`mmap` flags, `getauxval`, `ucontext`.
-4. **ICU**: Termux `libicu` (Android-built) should satisfy API needs but version must match headers used at build. Android also ships a system ICU that must not be mixed.
-5. **Ark JIT/AOT**: disable (interpreter-only) for M1; AOT/JIT use arch-specific codegen and W^X mappings that may be restricted.
-6. **Execution**: Android 10+ blocks exec from app data dirs in apps, but Termux binaries are built for it; use Termux-built binaries (not downloaded desktop/OHOS ones).
+## Build-system findings (the main integration cost)
+1. OpenHarmony builds with **GN + ninja inside the full OHOS tree**. ets_runtime has no CMake; runtime_core's CMake is stale (`libpandabase/CMakeLists.txt` missing).
+2. ets_runtime's `ark_standalone_build` branch imports `$build_root/ark.gni` and `//build/third_party_gn/*`, which exist in **none** of the cloned repos (nor in `openharmony/build`). Not usable.
+3. Decision: **Chromo-owned CMake** (`arkcompiler/CMakeLists.txt`) that transcribes source lists, defines and generator rules from the pinned GN files. Source lists are extracted mechanically by `scripts/extract-*.sh`; conditions are approximated by explicit path filters (documented in the scripts).
+4. Code generation uses Ruby ERB templates (`isa/gen.rb` etc.). Termux Ruby 4.0 lacks `ostruct` and rejects legacy `ERB.new` arguments: shims in `scripts/rubyshim/` (OpenHarmony sources untouched).
 
-## Initialization requirements (verify in source)
-Standalone `ark_js_vm` takes an `.abc` file (entry point default `_GLOBAL::func_main_0`), provides `print`, and needs no OHOS services. Embedding via `JSNApi::CreateJSVM` with `RuntimeOption` is the M2+ path; M1 uses `ark_js_vm` as a subprocess (deviation, below).
+## What was built (all natively, interpreter-only, release -O1)
+| Stage | Output | Notes |
+|---|---|---|
+| 1 | libpandabase, securec | + `aligned_alloc` declaration shim |
+| 2 | libziparchive (+ minizip from third_party_zlib), libpandafile | |
+| 3 | ets_runtime engine (~450 files) + common_components | Intl ON, hybrid OFF, hilog/hitrace/QoS OFF, no JIT/AOT/debugger-profiler |
+| 4 | **ark_js_vm** (14 MB, AArch64, /system/bin/linker64) | |
+| 5 | **pandasm** (OpenHarmony assembler) | |
+| 6 | **es2abc** (OpenHarmony JS/TS frontend, es2panda) | optimizer OFF; one documented stand-in class |
 
-## Bytecode toolchain
-ArkTS (dynamic) in real projects: hvigor → ets-loader (Node/TS tooling) → JS → es2abc → `.abc`. ABC header carries a 4-byte version; the runtime rejects unsupported versions. Chromo reads and reports it but never guesses compatibility.
+## Host packages (Termux)
+clang cmake ninja make git python zip unzip zlib libicu binutils ruby nlohmann-json protobuf; ccache recommended (rebuilds). `gn` and `nodejs` are installed by `termux-setup.sh` but unused in M1.
+ICU: Termux libicu 79.1 (Android-built) is used with Intl ON; the OHOS ICU extension header `ohos/init_data.h` is replaced by a shim.
 
-## Deviations from the proposed layout
-- No `arkcompiler/` source copy; reference + `third_party/` clones.
-- Only `core/ hap/ runtime/ diagnostics/` dirs created (others deferred per rule 9). `include/chromo/` holds public headers; `chromo/core/main.cpp` is the CLI.
-- `chromo run-bytecode` spawns `ark_js_vm` rather than embedding the VM (embedding needs M1 build to succeed first).
-- `chromo run` / `vnc` exist as explicit "not implemented" errors.
+## Runtime initialization requirements (observed)
+- `ark_js_vm [options] file.abc`; default entry `_GLOBAL::func_main_0`; provides global `print`.
+- Needs ICU libs at runtime (`libicuuc/i18n/data` from Termux). No OpenHarmony services (hilog, samgr, ...) are required.
+- Chromo passes `--asm-interpreter=false` (the build has no compiler-generated asm-interpreter stubs; the VM default also ran a tiny program correctly, but which interpreter ran is unknown).
 
+## Bytecode toolchain / compatibility
+- `es2abc` (JS/TS -> .abc) and `pandasm` (assembly -> .abc) both emit ABC **13.0.1.0**; the pinned VM executes it. `chromo runtime-info` asks `es2abc --bc-version/--bc-min-version`.
+- ArkTS (dynamic) in real projects: hvigor -> Node `ets-loader` -> JS/TS -> es2abc. The ets-loader step and the static-ArkTS compiler (ets2panda) are **not built** in M1.
 
-## Verified from the cloned sources (tag OpenHarmony-v6.1-Release, user's Termux survey)
-Pinned commits: runtime_core 66426da0, ets_runtime 82df239c, ets_frontend b8864e1d (full hashes in arkcompiler/PINNED_REVISION).
-- **Licenses:** all three LICENSE files are Apache-2.0.
-- **ets_runtime** bundle deps: runtime_core, icu, zlib, bounds_checking_function, libuv, json, c_utils, hilog, hitrace, ffrt, qos_manager and OHOS services (ipc, samgr, access_token...). **GN only, 0 CMake files.** Only 1 file mentions Android (its BUILD.gn).
-- **ark_js_vm** target: `ecmascript/js_vm:ark_js_vm`; BUILD.gn has host builds for Linux, mac (arm64/x64) and mingw_x86_64. **No Android/Bionic target.**
-- **runtime_core** deps incl. bounds_checking_function, zlib, icu, vixl, elfio, openssl, libuv, musl. Has GN (dynamic runtime libs: libpandabase, libpandafile, ...) plus CMake (564 files, believed to be static_core / ArkTS 2.0 -- unverified).
-- **ets_frontend**: es2panda (BUILD.gn) and ets2panda (40 CMake files); deps incl. protobuf, typescript, icu.
-- **Implication:** M1 needs either a standalone GN build under Termux or a Chromo-owned CMake build of selected sources. Decision pending the standalone-build survey.
+## Android/Bionic adaptations
+See `docs/bionic-adaptations.md` (numbered log: symptom, cause, fix).
 
-## Verified build-system blockers (OpenHarmony-v6.1-Release)
-1. `ets_runtime` standalone branch (`ark_standalone_build=true`) imports `$build_root/ark.gni` and `//build/third_party_gn/*`; **neither exists** in runtime_core, ets_runtime, ets_frontend or the `build` repo checkout. Standalone GN mode is unusable as shipped.
-2. `ets_runtime` has **no CMake**; `libark_jsruntime` lists ~534 `ecmascript/*.cpp` sources in BUILD.gn plus generated code.
-3. runtime_core top-level CMake `add_subdirectory(libpandabase)`, but **`libpandabase/CMakeLists.txt` does not exist**. `libpandafile` and `libziparchive` do have CMakeLists.
-4. Code generation uses Ruby `.erb` templates (`isa/gen.rb`, `pandafile_isapi.rb`, `ecma_isa.yaml`). Ruby is available in Termux (4.0.10); stdlib gem compatibility (e.g. ostruct) is unverified.
-5. AOT/JIT references LLVM prebuilts (`//prebuilts/ark_tools`) -- must be disabled (interpreter-only).
-Decision: Chromo-owned CMake port, staged: securec -> libpandabase -> generators -> libpandafile/libziparchive -> ecmascript -> js_vm. Third-party sources cloned so far: bounds_checking_function, build (v6.1-Release).
-
-## Adaptations log (Termux/Bionic) -- each verified on the device unless marked
-0. Ruby 4.0: `ostruct` not in stdlib and `gem` itself is broken without it -> `scripts/rubyshim/ostruct.rb`; legacy `ERB.new(str, nil, trim)` -> `scripts/rubyshim/erb_compat.rb`. Result: `scripts/gen-base.sh` generates all six libpandabase headers on-device. (verified)
-1. `aligned_alloc` undeclared (Bionic API<28 guard) -> `arkcompiler/compat/chromo_bionic_compat.h`, force-included. (applied; verification pending)
+## Not verified / out of scope
+JIT/AOT/asm-interpreter on this device; threads/GC under load; bytecode optimizer; debugger/profiler; Windows/mac code paths; HAP execution (M2+).

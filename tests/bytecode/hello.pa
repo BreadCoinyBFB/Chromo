@@ -1,0 +1,19 @@
+# Hand-written Ark assembly (ECMAScript flavour): bytecode-level execution proof for M1.
+# NOT ArkTS. The ArkTS fixture (arkts/hello-world) goes through es2abc once that is built.
+# Prints one line via the global print() provided by the standalone VM.
+# Syntax verified against OpenHarmony-v6.1-Release pandasm: the function is named func_main_0 (no record prefix,
+# no leading dot), tryldglobalbyname takes a quoted name, .language appears once, no .function_kind line.
+.language ECMAScript
+
+.record _GLOBAL {
+}
+
+.function any func_main_0(any a0, any a1, any a2) {
+        tryldglobalbyname 0x0, "print"
+        sta v0
+        lda.str "hello from ark bytecode"
+        sta v1
+        lda v0
+        callarg1 0x1, v1
+        returnundefined
+}

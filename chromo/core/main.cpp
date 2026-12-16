@@ -3,6 +3,7 @@
 #include "chromo/runtime.h"
 #include "diagnostics/log.h"
 #include "elfcheck.h"
+#include <cctype>
 #include <cstdio>
 #include <cstdlib>
 #include <cstring>
@@ -43,6 +44,31 @@ static int vmChecks(const RuntimeLocation& loc, bool verbose) {
     return rc;
 }
 
+
+static std::string firstLine(const std::string& s) {
+    size_t a = s.find_first_not_of(" \t\r\n"); if (a == std::string::npos) return "";
+    size_t b = s.find('\n', a); return s.substr(a, b == std::string::npos ? std::string::npos : b - a);
+}
+// Asks the OpenHarmony toolchain itself which bytecode version it speaks (Chromo never guesses).
+static void printToolchain() {
+    RuntimeLocation es = locateTool("es2abc", "CHROMO_ES2ABC");
+    if (es.found) {
+        std::printf("es2abc        : %s (%s)\n", es.path.c_str(), es.how.c_str());
+        RunResult v = runCommand({es.path, "--bc-version"}, 20), m = runCommand({es.path, "--bc-min-version"}, 20);
+        std::printf("  bytecode    : version %s, minimum %s (reported by es2abc)\n",
+                    v.launched ? firstLine(v.out + v.err).c_str() : "?", m.launched ? firstLine(m.out + m.err).c_str() : "?");
+    } else {
+        std::printf("es2abc        : %s\n", es.how.c_str());
+        std::printf("Supported ABC : unknown -- build es2abc (scripts/build-ark.sh stage6); the VM is the authority.\n");
+    }
+    RuntimeLocation pa = locateTool("pandasm", "CHROMO_PANDASM");
+    if (pa.found) {
+        RunResult v = runCommand({pa.path, "--version"}, 20);
+        std::printf("pandasm       : %s (%s)\n", pa.path.c_str(), pa.how.c_str());
+        if (v.launched) std::printf("  --version   : %s\n", firstLine(v.out + v.err).c_str());
+    } else std::printf("pandasm       : %s (optional)\n", pa.how.c_str());
+}
+
 static int cmdRuntimeInfo() {
     struct utsname u; uname(&u);
     std::printf("Chromo        : %s\n", CHROMO_VERSION);
@@ -59,8 +85,7 @@ static int cmdRuntimeInfo() {
         vmChecks(loc, true);
         std::printf("  source pin  : see arkcompiler/PINNED_REVISION (build-time record)\n");
     }
-    std::printf("Supported ABC : unknown -- Chromo does not guess; the VM is the authority.\n"
-                "                Compile test.abc with the es2abc from the SAME OpenHarmony revision.\n");
+    printToolchain();
     return loc.found ? 0 : 1;
 }
 
@@ -86,6 +111,10 @@ static int cmdDoctor() {
     }
     RuntimeLocation loc = locateArkVm();
     int vr = vmChecks(loc, true);
+    for (auto t : {std::make_pair("es2abc", "CHROMO_ES2ABC"), std::make_pair("pandasm", "CHROMO_PANDASM")}) {
+        RuntimeLocation tl = locateTool(t.first, t.second);
+        std::printf("  [%s] optional tool %s%s\n", "INFO", t.first, tl.found ? (": " + tl.path).c_str() : ": not found");
+    }
     if (vr == 2) ++bad;
     std::printf("\nResult: %d blocking problem(s), %d warning(s)\n", bad, warn);
     if (!loc.found) std::printf("Hint: build ark_js_vm (see docs/dependency-report.md) and set CHROMO_ARK_VM=/path/to/ark_js_vm\n");
@@ -119,9 +148,23 @@ static int cmdRunBytecode(const char* path) {
     std::fwrite(r.out.data(), 1, r.out.size(), stdout);
     std::fwrite(r.err.data(), 1, r.err.size(), stderr);
     if (!r.launched || !r.error.empty()) { CHROMO_ERR("%s", r.error.c_str()); if (!r.launched) return 4; }
-    if (r.signal) { CHROMO_ERR("runtime killed by signal %d", r.signal); return 5; }
+    if (r.signal) {
+        CHROMO_ERR("runtime aborted/killed by signal %d", r.signal);
+        if (r.signal == 6)
+            std::fprintf(stderr, "chromo: hint: the VM's fatal-error path was taken. One observed cause is a missing entry function "
+                                 "(default _GLOBAL::func_main_0); try CHROMO_ARK_ARGS=\"--asm-interpreter=false --entry-point=<Record::function>\".\n");
+        return 5;
+    }
     if (r.exitCode != 0) {
-        CHROMO_ERR("runtime exited with status %d (bytecode version %s may be incompatible with this runtime)", r.exitCode, abcVersionString(h).c_str());
+        std::string all = r.out + r.err, low = all;
+        for (auto& c : low) c = (char)std::tolower((unsigned char)c);
+        if (r.exitCode == 255 && all.find("Error") != std::string::npos)
+            CHROMO_ERR("uncaught exception in the bytecode (runtime exit status 255); details above");
+        else if (low.find("version") != std::string::npos)
+            CHROMO_ERR("runtime exited with status %d; its output mentions a version: this bytecode is %s, check it matches the runtime revision",
+                       r.exitCode, abcVersionString(h).c_str());
+        else
+            CHROMO_ERR("runtime exited with status %d", r.exitCode);
         return 6;
     }
     std::fprintf(stderr, "chromo: runtime exit status 0\n");

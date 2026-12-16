@@ -1,0 +1,15 @@
+# Same as hello.pa but the function is not named func_main_0: OBSERVES behaviour when the default entry point is missing.
+.language ECMAScript
+
+.record _GLOBAL {
+}
+
+.function any not_the_entry_point(any a0, any a1, any a2) {
+        tryldglobalbyname 0x0, "print"
+        sta v0
+        lda.str "hello from ark bytecode"
+        sta v1
+        lda v0
+        callarg1 0x1, v1
+        returnundefined
+}

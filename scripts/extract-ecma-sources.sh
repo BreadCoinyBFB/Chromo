@@ -20,7 +20,7 @@ awk '
 ' "$BG" > "$OUT/ecma_src_by_context.tsv"
 
 # 2) keep runtime contexts only (drop tests, perf, metadata, intl, hitrace, debugger, removed-lists)
-CTX_DROP='test|perform|unittest|metadata|intl|hitrace|debugger|^__removed$|^ark_js_|^group'
+CTX_DROP='test|perform|unittest|metadata|intl|hitrace|^__removed$|^ark_js_|^group'
 awk -F'\t' -v drop="$CTX_DROP" '$1 !~ drop {print $2}' "$OUT/ecma_src_by_context.tsv" | sort -u > "$OUT/ecma_candidates.txt"
 
 # 3) path filters (platform + feature decisions)
@@ -32,8 +32,34 @@ PATH_DROP+='|^ecmascript/platform/unix/signal_manager_unix\.cpp$|^ecmascript/pla
 PATH_DROP+='|trampoline/(x64|arm32)/'                               # arm64 only
 PATH_DROP+='|cross_vm/cross_vm_operator\.cpp$'                      # ark_js_hybrid=false
 PATH_DROP+='|^ecmascript/base/json_stringifier\.cpp$'               # enable_latest_optimization=true uses *_optimized
-PATH_DROP+='|^ecmascript/dfx/(cpu_profiler|hprof|tracing|stackinfo)/|block_hook_scope\.cpp$'  # debug-mode only
+PATH_DROP+='|^ecmascript/dfx/(cpu_profiler|hprof|tracing)/|^ecmascript/dfx/stackinfo/js_stackgetter\.cpp$|block_hook_scope\.cpp$'  # exactly the files GN lists under ark_compile_mode==debug
+PATH_DROP+='|^ecmascript/intl/global_intl_helper\.cpp$'   # Intl-OFF helper needing OHOS i18n service headers (base/global/i18n/...)
 grep -vE "$PATH_DROP" "$OUT/ecma_candidates.txt" > "$OUT/ecma_sources.txt" || true
+
+# 3b) Intl sources (GN: intl_sources when enable_ark_intl=true, the upstream default)
+awk -F'\t' '$1=="intl_sources"{print $2}' "$OUT/ecma_src_by_context.tsv" | sort -u | grep -vE 'global_intl_helper\.cpp$' > "$OUT/ecma_intl_sources.txt" || true
+
+# 3c) common_components (libarkcommon-runtime lives in its own BUILD.gn). Same awk; paths may be relative to
+#     either ets_runtime/ or ets_runtime/common_components/. GN variables in paths ($...) cannot be resolved.
+ETS=$(dirname "$BG"); CG=$ETS/common_components/BUILD.gn; : > "$OUT/cc_sources.txt"
+if [ -f "$CG" ]; then
+  awk '
+  /^[A-Za-z_][A-Za-z0-9_]* *-=/ { ctx="__removed"; }
+  /^[A-Za-z_][A-Za-z0-9_]* *\+?=/ { ctx=$1 }
+  /^(ohos_[a-z_]+|config|group|action|template)\(/ { s=$0; if (match(s,/"[^"]*"/)) ctx=substr(s,RSTART+1,RLENGTH-2) }
+  { line=$0
+    while (match(line, /"[^"]+\.(cpp|cc|S|c)"/)) { print ctx "\t" substr(line,RSTART+1,RLENGTH-2); line=substr(line,RSTART+RLENGTH) } }
+  ' "$CG" > "$OUT/cc_src_by_context.tsv"
+  awk -F'\t' '$1 !~ /test|fuzz|unittest|perf|bench|mock|^__removed$/ {print $2}' "$OUT/cc_src_by_context.tsv" | sort -u > "$OUT/cc_candidates.txt"
+  : > "$OUT/cc_unresolved.txt"
+  while read -r p; do
+    if   [ -f "$ETS/$p" ]; then echo "$p"
+    elif [ -f "$ETS/common_components/$p" ]; then echo "common_components/$p"
+    else echo "$p" >> "$OUT/cc_unresolved.txt"; fi
+  done < "$OUT/cc_candidates.txt" | sort -u | grep -vE "$PATH_DROP" > "$OUT/cc_sources.txt" || true
+  echo "extract: common_components contexts:"; cut -f1 "$OUT/cc_src_by_context.tsv" | sort | uniq -c | sort -rn | head -8
+  echo "extract: common_components kept=$(wc -l < "$OUT/cc_sources.txt") unresolved=$(wc -l < "$OUT/cc_unresolved.txt")"
+fi
 
 # 4) emit CMake list; verify every file exists
 missing=0
@@ -44,8 +70,17 @@ missing=0
     if [ -f "$(dirname "$BG")/$f" ]; then echo "  \${ARK_ETS}/$f"; else echo "MISSING: $f" >&2; missing=$((missing+1)); fi
   done < "$OUT/ecma_sources.txt"
   echo ")"
+  echo "set(ECMA_INTL_SOURCES"
+  while read -r f; do
+    if [ -f "$(dirname "$BG")/$f" ]; then echo "  \${ARK_ETS}/$f"; else echo "MISSING(intl): $f" >&2; missing=$((missing+1)); fi
+  done < "$OUT/ecma_intl_sources.txt"
+  echo ")"
+  echo "set(ECMA_COMMON_SOURCES"
+  while read -r f; do echo "  \${ARK_ETS}/$f"; done < "$OUT/cc_sources.txt"
+  echo ")"
 } > "$OUT/ecma_sources.cmake"
 
 echo "extract: contexts found (path count):"; cut -f1 "$OUT/ecma_src_by_context.tsv" | sort | uniq -c | sort -rn | head -25
+echo "extract: intl_sources=$(wc -l < "$OUT/ecma_intl_sources.txt")"
 echo "extract: candidates=$(wc -l < "$OUT/ecma_candidates.txt") kept=$(wc -l < "$OUT/ecma_sources.txt") missing_on_disk=$missing"
 echo "extract: wrote $OUT/ecma_sources.cmake"

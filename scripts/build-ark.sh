@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Staged Ark build with live progress.  Usage: scripts/build-ark.sh stage1|stage2|stage3
+# Staged Ark build with live progress.  Usage: scripts/build-ark.sh stage1|stage2|stage3|stage4|stage5|stage6
 # Env: CHROMO_JOBS=N (ninja -j), CHROMO_OPT=0..3 (default 1), CHROMO_STATUS_SECS=30
 # Full log: build/ark-<stage>.log.  Uses ccache automatically if installed.
 set -uo pipefail
@@ -9,6 +9,9 @@ case $STAGE in
   stage1) TARGET=chromo_arkbase;    GENS="scripts/gen-base.sh" ;;
   stage2) TARGET=chromo_arkfile;    GENS="scripts/gen-base.sh scripts/gen-pandafile.sh" ;;
   stage3) TARGET=chromo_arkruntime; GENS="scripts/gen-base.sh scripts/gen-pandafile.sh scripts/extract-ecma-sources.sh" ;;
+  stage6) TARGET=es2abc;            GENS="scripts/gen-base.sh scripts/gen-pandafile.sh scripts/gen-assembler.sh scripts/gen-frontend.sh scripts/extract-ecma-sources.sh scripts/extract-frontend-sources.sh" ;;
+  stage5) TARGET=pandasm;           GENS="scripts/gen-base.sh scripts/gen-pandafile.sh scripts/gen-assembler.sh scripts/extract-ecma-sources.sh" ;;
+  stage4) TARGET=ark_js_vm;         GENS="scripts/gen-base.sh scripts/gen-pandafile.sh scripts/extract-ecma-sources.sh" ;;
   *) echo "unknown stage $STAGE"; exit 2 ;;
 esac
 OPT=${CHROMO_OPT:-1}
