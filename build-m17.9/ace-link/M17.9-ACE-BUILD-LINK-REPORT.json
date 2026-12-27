@@ -1,0 +1,80 @@
+{
+  "schema": "chromo.m17.9.ace-build-link.v2",
+  "host": {
+    "system": "Android",
+    "machine": "aarch64"
+  },
+  "ace_root": "/data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine",
+  "expected_commit": "0fbc1ee935716b676dbbcd3d0bb1f10301e2214d",
+  "actual_commit": "0fbc1ee935716b676dbbcd3d0bb1f10301e2214d",
+  "revision_evidence": "/data/data/com.termux/files/home/Chromo/arkcompiler/ACE_ENGINE_REVISION.expected",
+  "build_dir": "/data/data/com.termux/files/home/Chromo/build-m14.9",
+  "build_graph_candidates": [
+    {
+      "path": "/data/data/com.termux/files/home/Chromo/build-m14.9",
+      "ninja_ok": true,
+      "ace_outputs": 0,
+      "sample": []
+    },
+    {
+      "path": "/data/data/com.termux/files/home/Chromo-M14.9-backup/build-m14.8",
+      "ninja_ok": true,
+      "ace_outputs": 0,
+      "sample": []
+    }
+  ],
+  "auto_discovery": true,
+  "units": [],
+  "execute_requested": true,
+  "compile_returncode": null,
+  "compile_log_tail": "Compilation not started: preflight blockers exist.",
+  "artifacts": [],
+  "checks": [
+    {
+      "name": "pinned_ace_source_present",
+      "pass": true,
+      "evidence": "/data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine"
+    },
+    {
+      "name": "pinned_revision_manifest",
+      "pass": true,
+      "evidence": "/data/data/com.termux/files/home/Chromo/arkcompiler/ACE_ENGINE_REVISION.expected"
+    },
+    {
+      "name": "pinned_commit_matches_manifest",
+      "pass": true,
+      "evidence": "expected=0fbc1ee935716b676dbbcd3d0bb1f10301e2214d; actual=0fbc1ee935716b676dbbcd3d0bb1f10301e2214d"
+    },
+    {
+      "name": "generated_ninja_graph_present",
+      "pass": true,
+      "evidence": "/data/data/com.termux/files/home/Chromo/build-m14.9"
+    },
+    {
+      "name": "ninja_available",
+      "pass": true,
+      "evidence": "1.13.2"
+    },
+    {
+      "name": "readelf_available",
+      "pass": true,
+      "evidence": "LLVM (http://llvm.org/):"
+    },
+    {
+      "name": "ace_gn_graph_ready",
+      "pass": false,
+      "evidence": "No generated GN/Ninja graph exposes Ace shared-library outputs. Scanned graphs: /data/data/com.termux/files/home/Chromo/build-m14.9 (ninja_ok=True, ace_outputs=0) /data/data/com.termux/files/home/Chromo-M14.9-backup/build-m14.8 (ninja_ok=True, ace_outputs=0) A standalone third_party/arkui_ace_engine checkout is insufficient: Ace Engine BUILD.gn imports the OpenHarmony build system and dependencies. Required: an OpenHarmony source root with build.sh, the matching foundation/arkui/ace_engine checkout, and its generated out/<product>/build.ninja graph for ace_engine. No target or library was fabricated; generate the real graph from the OpenHarmony root before retrying."
+    }
+  ],
+  "blockers": [
+    "ace_gn_graph_ready"
+  ],
+  "status": "BLOCKED",
+  "cmake_manifest": null,
+  "limitations": [
+    "Automatic mode builds only actual Ace shared-object outputs exposed by a generated OpenHarmony GN/Ninja graph.",
+    "A standalone Ace repository checkout is not a complete OpenHarmony build root; the required OpenHarmony build.sh/dependency tree and generated product graph must exist.",
+    "ARM64 ELF verification does not prove Android/Bionic runtime loading or API completeness.",
+    "M17.9 linkage does not itself prove ArkUI execution or rendering."
+  ]
+}

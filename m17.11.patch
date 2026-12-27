@@ -1,0 +1,341 @@
+diff --git a/chromo/runtime/surface.cpp b/chromo/runtime/surface.cpp
+index b15bbd6..f21c0b8 100644
+--- a/chromo/runtime/surface.cpp
++++ b/chromo/runtime/surface.cpp
+@@ -92,7 +92,12 @@ bool FramebufferSurface::clear(uint32_t rgba) {
+ }
+ bool FramebufferSurface::replaceRgbaBytes(const uint8_t* bytes, size_t byteCount) {
+     if (!valid_ || !bytes || byteCount != byteSize()) return false;
+-    std::memcpy(pixels_.data(), bytes, byteCount);
++    // Input is R,G,B,A bytes; pixels_ holds 0xRRGGBBAA values, so a raw copy
++    // would reverse the channels on a little-endian CPU.
++    for (size_t i = 0; i < pixels_.size(); ++i, bytes += 4) {
++        pixels_[i] = (uint32_t(bytes[0]) << 24) | (uint32_t(bytes[1]) << 16) |
++                     (uint32_t(bytes[2]) << 8) | uint32_t(bytes[3]);
++    }
+     return true;
+ }
+ bool FramebufferSurface::setPixel(uint32_t x, uint32_t y, uint32_t rgba) {
+diff --git a/chromo/runtime/vnc.cpp b/chromo/runtime/vnc.cpp
+index 4d96e1a..4cb13c6 100644
+--- a/chromo/runtime/vnc.cpp
++++ b/chromo/runtime/vnc.cpp
+@@ -8,6 +8,9 @@
+ #include "chromo/ace_runtime_bootstrap.h"
+ #include <algorithm>
+ #include <cctype>
++#include <chrono>
++#include <csignal>
++#include <poll.h>
+ #include <set>
+ #include <cerrno>
+ #include <cstdio>
+@@ -25,10 +28,32 @@
+ 
+ namespace chromo {
+ namespace {
++volatile std::sig_atomic_t stopRequested = 0;
++void requestStop(int) { stopRequested = 1; }
++void installStopHandlers() {
++    struct sigaction action {};
++    action.sa_handler = requestStop;  // no SA_RESTART: blocking calls return EINTR
++    sigemptyset(&action.sa_mask);
++    sigaction(SIGINT, &action, nullptr);
++    sigaction(SIGTERM, &action, nullptr);
++}
++// Returns a client socket, or -1 once a stop was requested or accept failed.
++int acceptOrStop(int server) {
++    while (!stopRequested) {
++        pollfd wait{server, POLLIN, 0};
++        const int ready = poll(&wait, 1, 200);
++        if (ready == 0 || (ready < 0 && errno == EINTR)) continue;
++        if (ready < 0) { std::perror("poll"); return -1; }
++        const int client = accept(server, nullptr, nullptr);
++        if (client >= 0) return client;
++        if (errno != EINTR) { std::perror("accept"); return -1; }
++    }
++    return -1;
++}
+ void u16(std::vector<uint8_t>& b,uint16_t v){b.push_back(uint8_t(v>>8));b.push_back(uint8_t(v));}
+ void u32(std::vector<uint8_t>& b,uint32_t v){b.push_back(uint8_t(v>>24));b.push_back(uint8_t(v>>16));b.push_back(uint8_t(v>>8));b.push_back(uint8_t(v));}
+ bool sendAll(int fd,const uint8_t* p,size_t n){while(n){ssize_t k=send(fd,p,n,MSG_NOSIGNAL);if(k<0&&errno==EINTR)continue;if(k<=0)return false;p+=k;n-=size_t(k);}return true;}
+-bool recvAll(int fd,uint8_t* p,size_t n){while(n){ssize_t k=recv(fd,p,n,0);if(k<0&&errno==EINTR)continue;if(k<=0)return false;p+=k;n-=size_t(k);}return true;}
++bool recvAll(int fd,uint8_t* p,size_t n){while(n){ssize_t k=recv(fd,p,n,0);if(k<0&&errno==EINTR&&!stopRequested)continue;if(k<=0)return false;p+=k;n-=size_t(k);}return true;}
+ uint16_t read16(const uint8_t*p){return uint16_t((uint16_t(p[0])<<8)|p[1]);}
+ bool parsePort(const std::string&s,uint16_t&out){if(s.empty())return false;char*e=nullptr;errno=0;unsigned long v=strtoul(s.c_str(),&e,10);if(errno||!e||*e||v<1||v>65535)return false;out=uint16_t(v);return true;}
+ struct ClientPixelFormat {
+@@ -85,14 +110,11 @@ bool captureFramebuffer(const FramebufferSurface& surface, std::vector<uint32_t>
+     }
+     return true;
+ }
+-bool sendEmptyFramebufferUpdate(int fd){
+-    const uint8_t packet[4]={0,0,0,0};
+-    return sendAll(fd,packet,sizeof(packet));
+-}
+ bool sendIncrementalFramebuffer(int fd,const FramebufferSurface& surface,
+                                 const ClientPixelFormat& fmt,uint16_t rx,uint16_t ry,
+                                 uint16_t rw,uint16_t rh,std::vector<uint32_t>& previous,
+-                                bool incremental){
++                                bool incremental, bool& sent){
++    sent=true;
+     if(rx>=surface.width() || ry>=surface.height() || !rw || !rh) return false;
+     const uint32_t width=std::min<uint32_t>(rw,surface.width()-rx);
+     const uint32_t height=std::min<uint32_t>(rh,surface.height()-ry);
+@@ -118,7 +140,7 @@ bool sendIncrementalFramebuffer(int fd,const FramebufferSurface& surface,
+             maxX=std::max(maxX,sx); maxY=std::max(maxY,sy);
+         }
+     }
+-    if(!changed) return sendEmptyFramebufferUpdate(fd);
++    if(!changed){ sent=false; return true; }
+     const uint16_t dirtyX=uint16_t(minX),dirtyY=uint16_t(minY);
+     const uint16_t dirtyW=uint16_t(maxX-minX+1),dirtyH=uint16_t(maxY-minY+1);
+     if(!sendFramebuffer(fd,surface,fmt,dirtyX,dirtyY,dirtyW,dirtyH)) return false;
+@@ -239,7 +261,24 @@ bool serveClient(int fd,FramebufferSurface& surface, UiApplication& app, std::st
+     ClientInputCleanup inputCleanup{surface,app,aceAdapter,aceRuntime,false,0,0,{}};
+     bool rawEncoding=true;
+     stage="client-message-read";
+-    for(;;){uint8_t type=0;if(!recvAll(fd,&type,1))return true;
++    // An incremental request with no change stays pending, as RFB intends; the
++    // runtime keeps being pumped until there is something to send.
++    bool pending=false; uint16_t pendingX=0,pendingY=0,pendingW=0,pendingH=0;
++    auto lastCheck=std::chrono::steady_clock::now();
++    for(;;){
++        if(stopRequested) return true;
++        pollfd readable{fd,POLLIN,0};
++        const int ready=poll(&readable,1,pending?33:200);
++        if(ready<0 && errno!=EINTR){stage="client-poll";return false;}
++        if(pending && std::chrono::steady_clock::now()-lastCheck>=std::chrono::milliseconds(33)){
++            lastCheck=std::chrono::steady_clock::now();
++            if(!pumpFrame()){stage="framebuffer-refresh-pump";return false;}
++            bool sent=false;
++            if(!sendIncrementalFramebuffer(fd,surface,pixelFormat,pendingX,pendingY,pendingW,pendingH,lastSentPixels,true,sent)){stage="framebuffer-update-send";return false;}
++            if(sent) pending=false;
++        }
++        if(ready<=0) continue;
++        uint8_t type=0;if(!recvAll(fd,&type,1))return true;
+         if(type==0){stage="set-pixel-format-read";uint8_t rest[19];if(!recvAll(fd,rest,sizeof(rest)))return false;ClientPixelFormat requested;if(!parsePixelFormat(rest,requested)){stage="unsupported-client-pixel-format";return false;}pixelFormat=requested;stage="client-message-read";}
+         else if(type==2){
+             stage="set-encodings-read";
+@@ -267,7 +306,10 @@ bool serveClient(int fd,FramebufferSurface& surface, UiApplication& app, std::st
+             stage="framebuffer-refresh-pump";
+             if(!pumpFrame())return false;
+             stage="framebuffer-update-send";
+-            if(!sendIncrementalFramebuffer(fd,surface,pixelFormat,x,y,w,h,lastSentPixels,incremental))return false;
++            bool sent=false;
++            if(!sendIncrementalFramebuffer(fd,surface,pixelFormat,x,y,w,h,lastSentPixels,incremental,sent))return false;
++            pending=!sent; pendingX=x; pendingY=y; pendingW=w; pendingH=h;
++            lastCheck=std::chrono::steady_clock::now();
+             stage="client-message-read";
+         }
+         else if(type==4){
+@@ -370,7 +412,7 @@ std::vector<uint8_t> vncRawFramebufferUpdate(uint16_t w,uint16_t h,const std::ve
+     std::vector<uint8_t>b;b.reserve(16+pixels.size()*4);b.push_back(0);b.push_back(0);u16(b,1);u16(b,0);u16(b,0);u16(b,w);u16(b,h);u32(b,0);
+     for(uint32_t p:pixels){b.push_back(uint8_t(p>>8));b.push_back(uint8_t(p>>16));b.push_back(uint8_t(p>>24));b.push_back(0);}return b;
+ }
+-int cmdVncInspect(){std::printf("Chromo VNC Server (M5.5.2)\nProtocol       : RFB 3.8 (3.3/3.7 negotiation supported)\nSecurity       : None (trusted loopback only)\nPixel formats  : validated true-colour 8/16/32 bpp\nEncoding       : Raw rectangles; incremental dirty-region updates\nChange detect  : per-client framebuffer snapshot comparison\nRefresh model  : client-request-driven; input triggers native frame pump\nTransport      : TCP IPv4 loopback by default; keepalive and no-delay enabled\nSend safety    : bounded send timeout; malformed requests rejected\nInput          : keyboard and pointer dispatch to native UI\nInput cleanup  : releases held left pointer button on disconnect\nConnections    : one active client; queued reconnects supported\nScope          : native Chromo UI; no ArkUI/HAP execution\nHAP mode       : Calc Demo source-compatible native UI; other HAPs use resource preview; original ArkUI tree is not connected\n");return 0;}
++int cmdVncInspect(){std::printf("Chromo VNC Server (M5.5.2)\nProtocol       : RFB 3.8 (3.3/3.7 negotiation supported)\nSecurity       : None (trusted loopback only)\nPixel formats  : validated true-colour 8/16/32 bpp\nEncoding       : Raw rectangles; incremental dirty-region updates; unchanged requests are held\nChange detect  : per-client framebuffer snapshot comparison\nRefresh model  : client-request-driven; input triggers native frame pump\nTransport      : TCP IPv4 loopback by default; keepalive and no-delay enabled\nSend safety    : bounded send timeout; malformed requests rejected\nInput          : keyboard and pointer dispatch to native UI\nInput cleanup  : releases held left pointer button on disconnect\nConnections    : one active client; queued reconnects supported\nScope          : native Chromo UI; no ArkUI/HAP execution\nHAP mode       : Calc Demo source-compatible native UI; other HAPs use resource preview; original ArkUI tree is not connected\n");return 0;}
+ int cmdVncDemo(){auto init=vncServerInit(320,200,"Chromo M5 VNC");std::vector<uint32_t> px(320u*200u,0x112233ffu);auto update=vncRawFramebufferUpdate(320,200,px);auto bad=vncRawFramebufferUpdate(320,200,std::vector<uint32_t>(2));
+     bool ok=init.size()==24+13&&init[0]==1&&init[1]==64&&init[2]==0&&init[3]==200&&update.size()==16+320u*200u*4u&&update[0]==0&&update[3]==1&&bad.empty();
+     std::printf("Chromo VNC protocol demonstration (M5.1)\nserver-init -> RFB 3.8 ServerInit packet: %s\nraw-update -> full-frame RGB rectangle encoding: %s\nvalidation  -> invalid framebuffer dimensions rejected: %s\nResult      : %s\n",init.size()==37?"PASS":"FAIL",update.size()==16+320u*200u*4u?"PASS":"FAIL",bad.empty()?"PASS":"FAIL",ok?"VNC protocol foundation passed":"VNC protocol foundation failed");return ok?0:1;}
+@@ -393,7 +435,8 @@ int serveUiRoot(UiNode root,const std::string&portText,const std::string&serverN
+     int server=socket(AF_INET,SOCK_STREAM,0);if(server<0){std::perror("socket");return 1;}int yes=1;setsockopt(server,SOL_SOCKET,SO_REUSEADDR,&yes,sizeof(yes));sockaddr_in addr{};addr.sin_family=AF_INET;addr.sin_port=htons(port);addr.sin_addr.s_addr=htonl(INADDR_LOOPBACK);
+     if(bind(server,reinterpret_cast<sockaddr*>(&addr),sizeof(addr))<0||listen(server,4)<0){std::perror("bind/listen");close(server);return 1;}
+     std::printf("%s listening on 127.0.0.1:%u (RFB 3.8)\n",serverName.c_str(),port);std::printf("Open your VNC viewer and connect to 127.0.0.1:%u\nPress Ctrl+C to stop.\n",port);std::fflush(stdout);
+-    while(true){int client=accept(server,nullptr,nullptr);if(client<0){if(errno==EINTR)continue;std::perror("accept");break;}std::printf("VNC client connected\n");std::fflush(stdout);std::string stage="connection-start";unsigned clientMinor=0;uint64_t keyEvents=0,pointerEvents=0;bool configured=configureClientSocket(client);bool ok=configured&&serveClient(client,surface,app,stage,clientMinor,keyEvents,pointerEvents,serverName);if(!configured)stage="socket-options";close(client);if(ok)std::printf("VNC client disconnected (normal; client RFB 3.%03u; key-events=%llu; pointer-events=%llu)\n",clientMinor,(unsigned long long)keyEvents,(unsigned long long)pointerEvents);else std::printf("VNC client disconnected (input/protocol failed at %s; client RFB %s; key-events=%llu; pointer-events=%llu)\n",stage.c_str(),clientMinor? ("3."+std::to_string(clientMinor)).c_str():"unknown",(unsigned long long)keyEvents,(unsigned long long)pointerEvents);std::fflush(stdout);}
++    installStopHandlers();
++    while(true){int client=acceptOrStop(server);if(client<0)break;std::printf("VNC client connected\n");std::fflush(stdout);std::string stage="connection-start";unsigned clientMinor=0;uint64_t keyEvents=0,pointerEvents=0;bool configured=configureClientSocket(client);bool ok=configured&&serveClient(client,surface,app,stage,clientMinor,keyEvents,pointerEvents,serverName);if(!configured)stage="socket-options";close(client);if(ok)std::printf("VNC client disconnected (normal; client RFB 3.%03u; key-events=%llu; pointer-events=%llu)\n",clientMinor,(unsigned long long)keyEvents,(unsigned long long)pointerEvents);else std::printf("VNC client disconnected (input/protocol failed at %s; client RFB %s; key-events=%llu; pointer-events=%llu)\n",stage.c_str(),clientMinor? ("3."+std::to_string(clientMinor)).c_str():"unknown",(unsigned long long)keyEvents,(unsigned long long)pointerEvents);std::fflush(stdout);}
+     close(server);app.stop(surface);return 0;
+ }
+ }
+@@ -424,8 +467,9 @@ int cmdVncServeAceAdapter(const std::string& portText) {
+     std::printf("Chromo M15.5 Ace-adapter VNC bridge listening on 127.0.0.1:%u\n",port);
+     std::printf("640x360 adapter-owned surface -> live RFB framebuffer; pointer/key events -> adapter FIFO callbacks\n");
+     std::printf("Boundary: VNC transport is connected; upstream Ace Engine and original HAP rendering are NOT active.\n");std::fflush(stdout);
++    installStopHandlers();
+     while(true){
+-        int client=accept(server,nullptr,nullptr); if(client<0){if(errno==EINTR)continue;std::perror("accept");break;}
++        int client=acceptOrStop(server); if(client<0)break;
+         std::string stage="connection-start";unsigned minor=0;uint64_t keys=0,pointers=0;
+         bool configured=configureClientSocket(client);
+         bool ok=configured&&serveClient(client,*surface,app,stage,minor,keys,pointers,"Chromo M15.5 Ace Adapter",&adapter);
+@@ -467,9 +511,10 @@ int cmdVncServeAceRuntime(const std::string& bridgePath, const std::string& hapP
+     std::printf("Input capability policy: optional callbacks are detected independently; unsupported input is ignored without falling back to compatibility UI.\n");
+     std::printf("No compatibility UI renderer is active.\n");
+     std::fflush(stdout);
++    installStopHandlers();
+     for (;;) {
+-        int client = accept(server, nullptr, nullptr);
+-        if (client < 0) { if (errno == EINTR) continue; std::perror("accept"); break; }
++        int client = acceptOrStop(server);
++        if (client < 0) break;
+         std::string stage = "connection-start"; unsigned minor = 0; uint64_t keys = 0, pointers = 0;
+         const bool configured = configureClientSocket(client);
+         const bool ok = configured && serveClient(client, *surface, app, stage, minor, keys, pointers,
+diff --git a/docs/M17.11-STATUS.md b/docs/M17.11-STATUS.md
+new file mode 100644
+index 0000000..b287f75
+--- /dev/null
++++ b/docs/M17.11-STATUS.md
+@@ -0,0 +1,22 @@
++# M17.11 / M17.12 status: RED (not releasable)
++
++## Fixed (host side of rendering and VNC)
++- surface.cpp: bridge RGBA bytes were stored channel-reversed (alpha shown as red).
++- vnc.cpp: unchanged incremental requests are now held instead of answered with empty updates.
++- vnc.cpp: SIGINT/SIGTERM now stop the server and the Ace runtime cleanly.
++- tests/m16.10: two expected values encoded the reversed order; corrected.
++
++## Tested (x86-64 Linux host, g++, no CMake, no Ark, not Termux)
++- tests/m17.11_vnc_transport.py: 7/7, three runs. The bridge in it is a test double, not Ace.
++- Other tests/*.sh: same exit codes as before the change (many fail both before and after).
++
++## Blocking M17.11 and M17.12
++- This source has no Ace bridge implementation (chromo_ace_bridge_get_api_v1), only its loader.
++- `vnc serve-hap` shows a resource preview, or for Calc_Demo a hand-written calculator.
++  Neither is the HAP's own ArkUI interface.
++- M17.10 notes here say original HAP ArkUI tree construction is not yet accepted.
++
++## Still open
++- Surface resize over VNC is not implemented.
++- The VNC server reads the surface without the port's lock (possible tearing if a bridge
++  presents from another thread).
+diff --git a/tests/m16.10-native-surface-contract.sh b/tests/m16.10-native-surface-contract.sh
+index 8b53628..4784e27 100755
+--- a/tests/m16.10-native-surface-contract.sh
++++ b/tests/m16.10-native-surface-contract.sh
+@@ -15,8 +15,8 @@ int main() {
+   chromo::AcePortFrame frame;
+   assert(port.present(frame));
+   assert(frame.width==2 && frame.height==2 && frame.sequence>=7 && frame.rgba && frame.rgba->size()==4);
+-  assert((*frame.rgba)[0]==0xff332211u);
+-  assert((*frame.rgba)[3]==0xffccbbaau);
++  assert((*frame.rgba)[0]==0x112233ffu);
++  assert((*frame.rgba)[3]==0xaabbccffu);
+   assert(!port.presentRgba(2,2,rgba,sizeof(rgba)-1,8));
+   assert(!port.presentRgba(0,2,rgba,sizeof(rgba),8));
+   assert(!port.presentRgba(16384,16384,rgba,sizeof(rgba),8));
+diff --git a/tests/m17.11_vnc_transport.py b/tests/m17.11_vnc_transport.py
+new file mode 100644
+index 0000000..05f03ea
+--- /dev/null
++++ b/tests/m17.11_vnc_transport.py
+@@ -0,0 +1,119 @@
++#!/usr/bin/env python3
++"""VNC transport integration test: real chromo server, real RFB socket client.
++The bridge built here is a TEST DOUBLE. It is not Ace and proves nothing about ArkUI.
++Usage: m17.11_vnc_transport.py <chromo-binary>"""
++import os, signal, socket, struct, subprocess, sys, tempfile, time
++
++ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
++BRIDGE = r'''
++#include "chromo/ace_runtime_bridge.h"
++#include <cstdio>
++#include <cstring>
++#include <vector>
++struct I { const ChromoAceHostV1* h; unsigned w,ht; unsigned long long seq=0; int x=0,y=0; unsigned char key=0; bool anim=false; unsigned tick=0; };
++static void* create(const ChromoAceHostV1* h,char*,size_t){ auto* i=new I; i->h=h; return i; }
++static int start(void* p,const ChromoAceLaunchConfigV1* c,char*,size_t){ ((I*)p)->w=c->surface_width; ((I*)p)->ht=c->surface_height; return 0; }
++static int pump(void* p,uint32_t,char*,size_t){ I* i=(I*)p; std::vector<uint8_t> px(size_t(i->w)*i->ht*4,255);
++  if(i->anim) i->tick++;
++  for(size_t n=0;n<px.size();n+=4){ px[n]=0; px[n+1]=i->key; px[n+2]=(uint8_t)i->tick; }
++  px[(size_t(i->y)*i->w+i->x)*4]=200;
++  return i->h->present_rgba(i->h->userdata,i->w,i->ht,px.data(),px.size(),++i->seq); }
++static int ptr(void* p,const ChromoAcePointerEventV1* e,char*,size_t){ ((I*)p)->x=e->x; ((I*)p)->y=e->y; return 0; }
++static int key(void* p,const ChromoAceKeyboardEventV1* e,char*,size_t){ I* i=(I*)p; if(e->action){ if(e->keysym=='a') i->anim=true; else i->key=(uint8_t)e->keysym; } return 0; }
++static int stop(void*,char*,size_t){ std::fputs("TEST-DOUBLE-STOP\n",stderr); return 0; }
++static void destroy(void* p){ delete (I*)p; }
++static const ChromoAceBridgeApiV1 api={sizeof(api),CHROMO_ACE_BRIDGE_ABI_V1,"TEST-DOUBLE","0","none",
++  CHROMO_ACE_CAP_ACE_ENGINE_LINKED|CHROMO_ACE_CAP_ARKUI_PIPELINE,create,start,pump,stop,destroy,ptr,key};
++extern "C" const ChromoAceBridgeApiV1* chromo_ace_bridge_get_api_v1(){ return &api; }
++'''
++W = H = 16
++failures = []
++
++def check(name, ok):
++    print(('PASS ' if ok else 'FAIL ') + name)
++    if not ok: failures.append(name)
++
++class Client:
++    def __init__(self, port):
++        for _ in range(100):
++            try: self.s = socket.create_connection(('127.0.0.1', port), 1); break
++            except OSError: time.sleep(.05)
++        else: raise SystemExit('server did not listen')
++        self.s.settimeout(3)
++        self.recv(12); self.s.sendall(b'RFB 003.008\n')
++        self.recv(2); self.s.sendall(b'\x01'); self.recv(4)
++        self.s.sendall(b'\x01'); head = self.recv(24)
++        self.size = struct.unpack('!HH', head[:4])
++        self.recv(struct.unpack('!I', head[20:])[0])
++        self.fb = bytearray(W * H * 4)
++    def recv(self, n):
++        data = b''
++        while len(data) < n:
++            part = self.s.recv(n - len(data))
++            if not part: raise EOFError
++            data += part
++        return data
++    def request(self, incremental):
++        self.s.sendall(struct.pack('!BBHHHH', 3, incremental, 0, 0, W, H))
++    def update(self, timeout=3):
++        """Apply one update; return rectangle count, or None if nothing arrives."""
++        self.s.settimeout(timeout)
++        try: head = self.recv(4)
++        except socket.timeout: return None
++        finally: self.s.settimeout(3)
++        count = struct.unpack('!H', head[2:])[0]
++        for _ in range(count):
++            x, y, w, h, _enc = struct.unpack('!HHHHi', self.recv(12))
++            data = self.recv(w * h * 4)
++            for row in range(h):
++                at = ((y + row) * W + x) * 4
++                self.fb[at:at + w * 4] = data[row * w * 4:(row + 1) * w * 4]
++        return count
++    def pixel(self, x, y):  # default format is little-endian BGRX
++        b, g, r = self.fb[(y * W + x) * 4:(y * W + x) * 4 + 3]
++        return r, g, b
++    def pointer(self, mask, x, y): self.s.sendall(struct.pack('!BBHH', 5, mask, x, y))
++    def key(self, down, sym): self.s.sendall(struct.pack('!BBHI', 4, down, 0, sym))
++
++def main(chromo):
++    with tempfile.TemporaryDirectory() as tmp:
++        src, lib, hap = (os.path.join(tmp, n) for n in ('b.cpp', 'b.so', 't.hap'))
++        open(src, 'w').write(BRIDGE); open(hap, 'w').write('not a real hap\n')
++        subprocess.check_call([os.environ.get('CXX', 'c++'), '-std=c++17', '-shared', '-fPIC',
++                               '-I' + os.path.join(ROOT, 'include'), src, '-o', lib])
++        sock = socket.socket(); sock.bind(('127.0.0.1', 0)); port = sock.getsockname()[1]; sock.close()
++        log = open(os.path.join(tmp, 'server.log'), 'w+')
++        server = subprocess.Popen([chromo, 'vnc', 'serve-ace-runtime', lib, hap, 'entry', 'Main',
++                                   str(port), str(W), str(H)], stdout=log, stderr=log)
++        try:
++            c = Client(port)
++            check('surface size', c.size == (W, H))
++            c.request(0); c.update()
++            c.request(1)
++            check('idle incremental request is held, not answered empty', c.update(0.6) is None)
++            c.pointer(1, 5, 7); c.pointer(0, 5, 7)
++            check('pointer changes the frame', bool(c.update()) and c.pixel(5, 7)[0] == 200)
++            c.request(1); c.key(1, ord('Z')); c.key(0, ord('Z'))
++            check('key changes the frame', bool(c.update()) and c.pixel(0, 0)[1] == ord('Z'))
++            c.key(1, ord('a')); c.key(0, ord('a'))
++            seen = set()
++            for _ in range(3):
++                c.request(1)
++                if c.update(): seen.add(c.pixel(0, 0)[2])
++            check('frames keep arriving without input', len(seen) == 3)
++            c.s.close()
++            c = Client(port); c.request(0)
++            check('reconnect gets the current frame', bool(c.update()) and c.pixel(5, 7)[0] == 200)
++            server.send_signal(signal.SIGINT)
++            try: rc = server.wait(3)
++            except subprocess.TimeoutExpired: rc = None
++            log.seek(0)
++            check('Ctrl+C exits 0 and stops the runtime', rc == 0 and 'TEST-DOUBLE-STOP' in log.read())
++            c.s.close()
++        finally:
++            if server.poll() is None: server.kill(); server.wait()
++    print('transport failures: %d' % len(failures))
++    return 1 if failures else 0
++
++if __name__ == '__main__':
++    sys.exit(main(os.path.abspath(sys.argv[1])))

@@ -1,0 +1,6 @@
+M17.9 GN GRAPH RECOVERY PATCH
+
+PASS: Python syntax compilation.
+PASS: fake-tool contract builds an AArch64 ELF fixture and writes a manifest only after verification.
+PASS: no-graph contract confirms the obsolete auto_ace_shared_outputs_discovered check is absent and the precise ace_gn_graph_ready blocker is emitted.
+NOT TESTED: actual Redmi Pad OpenHarmony/Ace GN graph generation or Ace Engine compilation.

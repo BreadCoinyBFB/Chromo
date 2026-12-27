@@ -1,0 +1,7 @@
+/data/data/com.termux/files/home/Chromo/build-m14.12-compat/CMakeFiles/chromo.dir
+/data/data/com.termux/files/home/Chromo/build-m14.12-compat/CMakeFiles/edit_cache.dir
+/data/data/com.termux/files/home/Chromo/build-m14.12-compat/CMakeFiles/rebuild_cache.dir
+/data/data/com.termux/files/home/Chromo/build-m14.12-compat/CMakeFiles/list_install_components.dir
+/data/data/com.termux/files/home/Chromo/build-m14.12-compat/CMakeFiles/install.dir
+/data/data/com.termux/files/home/Chromo/build-m14.12-compat/CMakeFiles/install/local.dir
+/data/data/com.termux/files/home/Chromo/build-m14.12-compat/CMakeFiles/install/strip.dir

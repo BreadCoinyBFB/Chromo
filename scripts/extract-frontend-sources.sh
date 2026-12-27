@@ -14,9 +14,22 @@ ctxsrc() { # file context  -> prints quoted source paths belonging to that varia
     while (match(line, /"[^"]+\.(cpp|cc|c)"/)) { if (ctx==want) print substr(line,RSTART+1,RLENGTH-2); line=substr(line,RSTART+RLENGTH) } }
   ' "$1" | grep -v '\$' | sort -u
 }
-emit() { # name basedir list
-  echo "set($1"; while read -r f; do
-    if [ -f "$2/$f" ]; then echo "  $2/$f"; else echo "MISSING: $2/$f" >&2; fi; done < "$3"; echo ")"; }
+emit() { # name basedir list; reject incomplete upstream source lists
+  local name=$1 base=$2 list=$3 missing=0
+  echo "set($name"
+  while read -r f; do
+    [ -n "$f" ] || continue
+    if [ -f "$base/$f" ]; then
+      echo "  $base/$f"
+    else
+      echo "MISSING: $base/$f" >&2
+      missing=$((missing+1))
+    fi
+  done < "$list"
+  echo ")"
+  [ "$missing" -eq 0 ] || return 1
+}
+
 ctxsrc "$FE/es2panda/BUILD.gn" es2panda_src > "$OUT/fe_es2panda.txt"
 ctxsrc "$RC/abc2program/BUILD.gn" abc2program_sources > "$OUT/fe_abc2program.txt"
 ctxsrc "$FE/merge_abc/BUILD.gn" protobuf_snapshot_generator_sources > "$OUT/fe_merge.txt"

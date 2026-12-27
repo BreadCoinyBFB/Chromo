@@ -1,0 +1,15 @@
+src/annotationProto.cpp
+src/assemblyDebugProto.cpp
+src/assemblyFieldProto.cpp
+src/assemblyFileLocationProto.cpp
+src/assemblyFunctionProto.cpp
+src/assemblyInsProto.cpp
+src/assemblyLabelProto.cpp
+src/assemblyLiteralsProto.cpp
+src/assemblyProgramProto.cpp
+src/assemblyRecordProto.cpp
+src/assemblyTypeProto.cpp
+src/ideHelpersProto.cpp
+src/mergeProgram.cpp
+src/metaProto.cpp
+src/protobufSnapshotGenerator.cpp

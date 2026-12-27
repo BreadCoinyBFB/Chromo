@@ -15,7 +15,19 @@ mkdir -p "$OUT/include" "$OUT/generated" "$B/ark/gen"
 gen() { ruby "$RC/isa/gen.rb" --template "$1" --data "$2" --require "$3" --output "$4"; echo "  generated $(basename "$4")"; }
 
 # No plugins are enabled (plugins/ecmascript has no subproject_sources.gn) -> default file only.
-cp "$RC/templates/plugin_options.yaml" "$B/ark/gen/plugin_options.yaml"
+# Some source checkouts omit this tracked template (for example, incomplete/sparse worktrees).
+# Keep the upstream v6.1 default content as a fallback; logger_gen only needs the empty plugin list.
+if [ -f "$RC/templates/plugin_options.yaml" ]; then
+  cp "$RC/templates/plugin_options.yaml" "$B/ark/gen/plugin_options.yaml"
+else
+  echo "  upstream plugin_options.yaml absent; using the upstream empty-plugin default"
+  cat > "$B/ark/gen/plugin_options.yaml" <<'YAML'
+module:
+  name: language_plugins_options
+
+plugins:
+YAML
+fi
 L=$RC/libpandabase
 gen "$L/events/events_gen.h.erb"      "$L/events/events.yaml" "$L/events/events.rb"   "$OUT/events_gen.h"
 gen "$RC/templates/options/options.h.erb" "$L/options.yaml"   "$RC/templates/common.rb" "$OUT/generated/base_options.h"

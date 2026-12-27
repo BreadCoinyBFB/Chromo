@@ -1,0 +1,7 @@
+M17.9 AUTOMATIC ACE TARGET DISCOVERY FIX
+
+Source checks: Python syntax, CLI, GN target discovery, ELF verification and CMake manifest logic.
+Contract: automatic target discovery/build/verification path exercised with fake-tool fixture.
+Actual pinned Ace Engine compilation: NOT performed in the authoring environment.
+Redmi Pad 2 4G build/link: must be performed against the user's existing ~/Chromo source tree.
+No success is claimed until the device script reports PASS and the CMake link succeeds.

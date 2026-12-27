@@ -17,6 +17,13 @@ Android 16 kernel 6.12) unless marked "authoring sandbox". Nothing here is asser
 `es2abc --output js_hello.abc tests/js/hello.js` (OpenHarmony frontend built from the pinned sources; ABC 13.0.1.0, 708 bytes) then
 `chromo run-bytecode js_hello.abc` printed `hello from es2abc` and `fib(20)=6765`, runtime exit status 0.
 
+## ArkTS-subset fixture (verified on the device)
+`arkts/hello-world/entry.ets` (typed functions/const, no ArkUI) copied to `.ts` and compiled with `es2abc --extension ts` (ABC 13.0.1.0, 792 bytes);
+`chromo run-bytecode` printed `hello from the ArkTS fixture` and `fib(20)=6765`, exit 0. This skips the Node-based ets-loader step of real HAP builds.
+`chromo runtime-info` reports bytecode version 13.0.1.0 and minimum `0.0.0.2` (as printed by es2abc; the meaning of 0.0.0.2 and of
+`pandasm --version` = `Ark version 0.0.0` was not investigated; likely defaults from the generated version header).
+tests/test-ark.sh: 9/9 assertions passed on the device before this fixture became an assertion.
+
 ## Observed on the device (tests/test-ark.sh, 7/7 assertions passed)
 - Assertions: assemble hello.pa; `chromo run-bytecode` exit 0 with exact output; identical second run; junk, truncated (100-byte) and
   header-only .abc rejected by chromo itself with exit 1 before the VM is launched.
@@ -27,10 +34,15 @@ Android 16 kernel 6.12) unless marked "authoring sandbox". Nothing here is asser
 - `ark_js_vm hello.abc` with the VM's default (asm interpreter) printed the correct output, exit 0. We cannot tell whether the asm
   interpreter or a fallback ran (no compiler-generated stubs in this build), so chromo passes `--asm-interpreter=false` explicitly.
 
+## Real HAP inspection baseline (owner-provided run)
+The project owner ran the previous `chromo inspect` build against `harmoniser-final-93a34b8-emulator-unsigned.hap` (SHA-256 `dd71b8b033e7267a102b2f84ba568d0e42d5fdff59bf1c7e30d50d5020a8e957`). The package was recognized as a Stage-model HAP with bundle `com.hackyeah.capsules`, version `1.0.0`, entry module `entry`, main ability `EntryAbility`, phone device type, two embedded ABC files (`ets/widgets.abc`, `ets/modules.abc`), three ARM64 native libraries, and 11 resource entries. The archive listing independently showed 21 ZIP entries.
+
+The enhanced M1 inspector now extracts and validates each embedded ABC header and parses each native library's ELF dynamic section. The enhanced analyzer still needs to be rerun against this exact HAP on the target Termux device; the previous run did not include ABC-version or DT_NEEDED analysis.
+
 ## Not yet verified
-- Compiling the ArkTS-subset fixture `arkts/hello-world/entry.ets` (tests/test-ark.sh reports what es2abc does with it); ArkTS via ets-loader.
+- ArkTS through the real ets-loader (Node) step; static ArkTS (ets2panda).
 - Which interpreter actually runs when the VM default is used (see above).
-- `chromo inspect` on a genuine HarmonyOS .hap (only synthetic packages tested).
+- Enhanced ABC-version compatibility and ELF dependency output against the owner's real HAP (rerun required after updating Chromo).
 - Programs beyond a single call; GC pressure; threads.
 
 ## Known limitations

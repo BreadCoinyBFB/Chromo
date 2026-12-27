@@ -1,0 +1,14 @@
+M17.9 R5 — EXACT BLOCKER DIAGNOSTIC
+Source report: build-m17.9-r5/M17.9-R5-EVIDENCE-GATE.md
+Report lines: 34
+Matching lines: 9
+
+14: - PASS — **Unresolved dependency evidence**: present in R4 report
+18: - BLOCK — **Explicit Android GN args**: /data/data/com.termux/files/home/Chromo/config/m17.9-r5-android-args.gn
+19: - BLOCK — **Chromo-owned Android GN root**: /data/data/com.termux/files/home/Chromo/ace-android-port/BUILD.gn
+20: - BLOCK — **Chromo Android GN graph generation**: not attempted: requires GN, Ninja, explicit args file, and Chromo-owned ace-android-port/BUILD.gn
+24: R5 remains blocked. The gate did not create guessed build arguments or a synthetic GN graph.
+26: ## Required next evidence
+28: If blocked, use the exact failed checks above. R4 source inventory is not equivalent to an Android dependency closure. A real port must supply Android/Bionic implementations for required OHOS services and compatible GN templates before graph generation.
+33: - Blocked: 3
+34: - GN graph generated: no

@@ -1,0 +1,14 @@
+#IncludeRegexLine: ^[ 	]*[#%][ 	]*(include|import)[ 	]*[<"]([^">]+)([">])
+
+#IncludeRegexScan: ^.*$
+
+#IncludeRegexComplain: ^$
+
+#IncludeRegexTransform: 
+
+/data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/ecmascript/trampoline/aarch64/raw_asm_stub.S
+ecmascript/trampoline/asm_defines.h
+/data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/ecmascript/trampoline/aarch64/ecmascript/trampoline/asm_defines.h
+
+/data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/ecmascript/trampoline/asm_defines.h
+

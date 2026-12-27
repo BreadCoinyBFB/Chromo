@@ -1,0 +1,5 @@
+# Sources (relative to third_party/arkcompiler_ets_runtime) compiled through a wrapper that first defines
+# std::char_traits<unsigned char> (removed from libc++ >= 19). One path per line; '#' lines ignored.
+ecmascript/dump.cpp
+ecmascript/ecma_string.cpp
+ecmascript/object_operator.cpp

@@ -1,0 +1,55 @@
+---
+levels:
+- name: fatal
+  value: 0
+- name: error
+  value: 1
+- name: warning
+  value: 2
+- name: info
+  value: 3
+- name: debug
+  value: 4
+components:
+- name: alloc
+- name: mm-obj-events
+  enum: MM_OBJECT_EVENTS
+- name: assembler
+- name: classlinker
+  enum: CLASS_LINKER
+- name: common
+- name: core
+- name: gc
+- name: gc_trigger
+- name: reference_processor
+  enum: REF_PROC
+- name: interpreter
+- name: fuzzer
+- name: compiler
+- name: pandafile
+- name: memorypool
+- name: runtime
+- name: trace
+- name: dprof
+- name: debugger
+- name: tooling
+- name: interop
+- name: verifier
+- name: compilation_queue
+- name: disassembler
+- name: abc2program
+- name: ziparchive
+- name: bytecode_optimizer
+- name: AOT
+- name: events
+- name: dfx
+- name: scheduler
+- name: quickener
+- name: irtoc
+- name: hotreload
+- name: ECMASCRIPT
+- name: defect_scan_aux
+- name: pandaguard
+dfx_components:
+- name: common
+- name: signal

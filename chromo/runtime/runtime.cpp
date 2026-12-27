@@ -76,11 +76,11 @@ RunResult runCommand(const std::vector<std::string>& argvIn, int timeoutSec) {
 }
 
 RunResult runBytecode(const std::string& vm, const std::string& abc, int timeoutSec) {
-    // Extra VM arguments: $CHROMO_ARK_ARGS (space separated) or, by default, the C interpreter: our ark_js_vm is built
-    // without the compiler-generated asm-interpreter stubs (see docs/bionic-adaptations.md).
+    // Extra VM arguments are optional and supplied through $CHROMO_ARK_ARGS.
+    // By default, preserve ark_js_vm native defaults; do not force an interpreter mode.
     std::vector<std::string> args{vm};
     const char* ea = getenv("CHROMO_ARK_ARGS");
-    std::string extra = ea ? ea : "--asm-interpreter=false";
+    std::string extra = ea ? ea : "";
     for (size_t i = 0; i < extra.size();) {
         while (i < extra.size() && extra[i] == ' ') ++i;
         size_t j = extra.find(' ', i); if (j == std::string::npos) j = extra.size();

@@ -1,0 +1,7 @@
+M17.10 package verification
+- Python syntax: checked during contract
+- CLI help: checked during contract
+- Evidence gate fields: checked during contract
+- No compatibility UI/tree is fabricated
+- Device-side Ace API discovery: not run in package authoring environment
+- Original HAP ArkUI tree construction: not yet accepted

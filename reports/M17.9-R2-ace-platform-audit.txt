@@ -1,0 +1,176 @@
+Chromo M17.9 R2 — Pinned Ace platform/build configuration audit
+Chromo root: /data/data/com.termux/files/home/Chromo
+Ace root: /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine
+Expected revision: 0fbc1ee935716b676dbbcd3d0bb1f10301e2214d
+Read-only: source files are not modified; no build is run.
+
+Actual revision: 0fbc1ee935716b676dbbcd3d0bb1f10301e2214d
+Revision match: YES
+
+===== BUILD.gn =====
+14: import("//build/ohos.gni")
+15: import("//foundation/arkui/ace_engine/ace_config.gni")
+26:   if (use_hilog) {
+27:     include_dirs += [ "$hilog_root/interfaces/native/innerkits/include" ]
+30:   if (is_ohos_standard_system && !use_mingw_win && !use_mac && !use_linux) {
+77:   if (is_ohos && is_clang && (target_cpu == "arm" || target_cpu == "arm64") &&
+108:   if (use_mingw_win) {
+112:   if (use_linux) {
+142:   if (is_ohos_standard_system && !use_mingw_win && !use_mac && !use_linux) {
+
+===== ace_config.gni =====
+14: import("//build/config/clang/clang.gni")
+15: import("//build/ohos.gni")
+16: import("//build/test.gni")
+101: use_mingw_win = "${current_os}_${current_cpu}" == "mingw_x86_64"
+102: use_mac = "${current_os}_${current_cpu}" == "mac_x64" ||
+106: use_linux = "${current_os}_${current_cpu}" == "linux_x64" ||
+109: use_hilog = is_mingw || is_mac || is_linux || is_ohos || is_ohos_standard_system
+113: hilog_root = "//base/hiviewdfx/hilog"
+181:   hilog_deps = [ "hilog:libhilog" ]
+189:   hilog_deps = [ "hilog:libhilog" ]
+199: if (use_hilog) {
+200:   ace_common_defines += [ "USE_HILOG" ]
+230: ace_use_rosen_drawing = false
+231: if (defined(use_rosen_drawing) && use_rosen_drawing) {
+232:   ace_use_rosen_drawing = true
+233:   ace_common_defines += [ "USE_ROSEN_DRAWING" ]
+259:     defined(global_parts_info.resourceschedule_ffrt) && current_os == "ohos") {
+321: ace_platforms = []
+329:     import("$ace_root/adapter/$item/build/platform.gni")
+338:           ace_platforms += [ platform ]
+347: foreach(item, ace_platforms) {
+348:   if ((use_mingw_win && item.name == "windows") ||
+349:       (use_mac && item.name == "mac") || (use_linux && item.name == "linux")) {
+
+===== build/BUILD.gn =====
+14: import("//build/ohos.gni")
+15: import("//foundation/arkui/ace_engine/ace_config.gni")
+16: import("//foundation/arkui/ace_engine/build/ace_lib.gni")
+19: foreach(item, ace_platforms) {
+39:   if (current_os == "ohos") {
+40:     build_in_engine = defined(engine_config.use_build_in_js_engine) &&
+41:                       engine_config.use_build_in_js_engine
+88:   if (!use_mingw_win && !use_mac && !use_linux) {
+98:   if (use_hilog) {
+99:     defines = [ "USE_HILOG" ]
+130:     if (ace_engine_feature_enable_inst_prefetch && target_cpu == "arm64") {
+141: ohos_shared_library("libace_compatible") {
+146:   external_deps = []
+147:   if (use_hilog) {
+148:     external_deps += [ "hilog:libhilog" ]
+150:   deps = [ "$ace_root/interfaces/inner_api/ace_kit:ace_kit" ]
+157:     if (is_clang && target_cpu == "arm64") {
+169:     if (is_clang && (target_cpu == "arm" || target_cpu == "arm64") &&
+173:   } else if (use_mingw_win) {
+175:   } else if (use_mac) {
+177:   } else if (use_linux) {
+180:   public_external_deps = external_deps
+185: ohos_shared_library("libace_compatible_components") {
+186:   deps = [ ":libace_compatible" ]
+189:   } else if (use_mingw_win) {
+191:   } else if (use_mac) {
+193:   } else if (use_linux) {
+201:   ohos_shared_library("libace") {
+202:     external_deps = []
+203:     if (use_hilog) {
+204:       external_deps += [ "hilog:libhilog" ]
+206:     deps = [ "$ace_root/interfaces/inner_api/ace_kit:ace_kit" ]
+217:     } else if (use_mingw_win) {
+219:     } else if (use_mac) {
+221:     } else if (use_linux) {
+224:     public_external_deps = external_deps
+
+===== build/ace_lib.gni =====
+14: import("//build/ohos.gni")
+15: import("//foundation/arkui/ace_engine/ace_config.gni")
+16: import("//foundation/arkui/ace_engine/interfaces/napi/kits/napi_lib.gni")
+22:   ohos_source_set(target_name) {
+23:     if (current_os == "ohos") {
+31:     deps = [ "$ace_root/frameworks/base:ace_base_$platform" ]
+32:     external_deps = []
+33:     if (use_mingw_win || use_mac || use_linux) {
+34:       external_deps += [
+76:     if (defined(config.platform_deps)) {
+77:       deps += config.platform_deps
+81:     if (defined(config.use_build_in_js_engine) &&
+82:         config.use_build_in_js_engine && defined(config.ark_engine)) {
+93:     if (use_hilog) {
+94:       external_deps += [ "hilog:libhilog" ]
+105:   ohos_shared_library(target_name) {
+107:     deps = []
+112:     if (use_hilog) {
+113:       external_deps = [ "hilog:libhilog" ]
+
+===== adapter/ohos/build/config.gni =====
+14: import("common.gni")
+24: platform_deps = [
+29: libace_target = "//foundation/arkui/ace_engine/build:libace"
+32:   libace_target = "//foundation/arkui/ace_engine/build:libace_compatible"
+
+===== adapter/ohos/build/common.gni =====
+14: import("//build/ohos.gni")
+15: import("//build/ohos/ace/ace_args.gni")
+50: use_build_in_js_engine = true
+53: sk_use_hilog = true
+64: enable_rosen_backend = true
+82: preview_support = false
+100: if (defined(preview_support) && preview_support) {
+129: if (disable_gpu || enable_rosen_backend) {
+153: if (enable_rosen_backend) {
+154:   defines += [ "ENABLE_ROSEN_BACKEND" ]
+169: if (use_build_in_js_engine) {
+
+===== adapter/preview/build/preview_common.gni =====
+28: enable_rosen_backend = true
+32: preview_support = true
+39: use_build_in_js_engine = true
+48: platform_deps = [
+102: if (defined(preview_support) && preview_support) {
+110: if (defined(enable_rosen_backend) && enable_rosen_backend) {
+111:   defines += [ "ENABLE_ROSEN_BACKEND" ]
+118: libace_target = "//foundation/arkui/ace_engine/build:libace_compatible"
+
+===== adapter/preview/osal/BUILD.gn =====
+14: import("//build/ohos.gni")
+15: import("//foundation/arkui/ace_engine/ace_config.gni")
+17: ohos_source_set("utilsecurec_source") {
+32:       external_deps = [ "bounds_checking_function:libsec_shared" ]
+38: ohos_source_set("preview_osal_source") {
+53:     sources = [
+124:     deps = [
+126:       "//foundation/graphic/graphic_2d/rosen/modules/platform:image_native",
+129:     external_deps = [
+130:       "curl:curl_shared",
+131:       "hilog:libhilog",
+132:       "window_manager:previewer_window",
+135:     if (ace_use_rosen_drawing) {
+136:       external_deps += [
+153:         deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_win" ]
+155:         deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_mac" ]
+157:         deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_linux" ]
+159:       external_deps += [ "napi:ace_napi" ]
+
+===== adapter/preview/entrance/BUILD.gn =====
+14: import("//build/ohos.gni")
+15: import("//foundation/arkui/ace_engine/ace_config.gni")
+17: ohos_source_set("preview_entrance_source") {
+40:     sources = [
+73:     deps = [
+77:     external_deps = []
+79:       "//foundation/window/window_manager",
+85:     if (defined(config.enable_rosen_backend) && config.enable_rosen_backend) {
+86:       external_deps += [
+88:         "window_manager:previewer_window",
+90:       if (ace_use_rosen_drawing) {
+91:         external_deps += [ "graphic_2d:2d_graphics" ]
+115:         deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_win" ]
+120:         deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_mac" ]
+124:         deps += [ "//base/global/resource_management/frameworks/resmgr:global_resmgr_linux" ]
+
+===== STATIC INTERPRETATION =====
+Compare the OHOS platform config with the preview config.
+Identify the preview entrance/OSAL dependencies that are not Android-native.
+Do not treat a Linux preview binary or OHOS shared library as an Android Bionic artifact.
+A Chromo Android port needs an explicit target configuration, compatible source/dependency closure,
+and an Android NDK toolchain; unsupported OS-specific calls must be implemented or excluded deliberately.

@@ -1,0 +1,5 @@
+arkcompiler_runtime_core 66426da0babbd6ac55a9383540f585f01d7ef042 (OpenHarmony-v6.1-Release)
+arkcompiler_ets_runtime 82df239c077f028dfbae44adb708b23e02f3ae64 (OpenHarmony-v6.1-Release)
+arkcompiler_ets_frontend b8864e1dcb328c29ae0577ff5552e7cfbfc76acc (OpenHarmony-v6.1-Release)
+bounds_checking_function 61baa7a3eb9347efca58397d1d0504faa96d79f0 (OpenHarmony-v6.1-Release)
+zlib 0cf77473c9cf86828b6acce605875df81248fba5 (OpenHarmony-v6.1-Release)

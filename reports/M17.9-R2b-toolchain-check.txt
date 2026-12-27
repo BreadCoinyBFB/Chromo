@@ -1,0 +1,12 @@
+=== GN ===
+/data/data/com.termux/files/usr/bin/gn
+2603 (938087829fcb)
+
+=== Android compiler macros ===
+#define __ANDROID__ 1
+#define __BIONIC__ 1
+
+=== NDK environment ===
+ANDROID_NDK_HOME=unset
+ANDROID_NDK_ROOT=unset
+ANDROID_HOME=unset

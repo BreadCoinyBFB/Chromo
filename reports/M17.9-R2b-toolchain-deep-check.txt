@@ -1,0 +1,119 @@
+M17.9 R2b/R3 ANDROID TOOLCHAIN DEEP CHECK
+timestamp: 2026-12-26T12:19:21+08:00
+project_root: /data/data/com.termux/files/home/Chromo
+
+=== COMPILERS ===
+/data/data/com.termux/files/usr/bin/clang
+/data/data/com.termux/files/usr/bin/clang++
+clang version 21.1.8
+Target: aarch64-unknown-linux-android24
+Thread model: posix
+InstalledDir: /data/data/com.termux/files/usr/bin
+clang version 21.1.8
+Target: aarch64-unknown-linux-android24
+Thread model: posix
+InstalledDir: /data/data/com.termux/files/usr/bin
+
+=== TARGET AND SYSROOT ===
+aarch64-unknown-linux-android24
+clang target sysroot: clang: error: unknown argument: '-print-sysroot'
+clang: error: no input files
+clang resource dir: /data/data/com.termux/files/usr/lib/clang/21
+
+=== LINKER ===
+/data/data/com.termux/files/usr/bin/ld.lld
+LLD 21.1.8 (compatible with GNU linkers)
+
+=== ANDROID/BIONIC MACROS ===
+#define __ANDROID__ 1
+#define __BIONIC__ 1
+
+=== HEADER SEARCH ===
+clang version 21.1.8
+Target: aarch64-unknown-linux-android24
+Thread model: posix
+InstalledDir: /data/data/com.termux/files/usr/bin
+ (in-process)
+ "/data/data/com.termux/files/usr/bin/clang-21" -cc1 -triple aarch64-unknown-linux-android24 -E -disable-free -clear-ast-before-backend -disable-llvm-verifier -discard-value-names -main-file-name - -mrelocation-model pic -pic-level 2 -pic-is-pie -mframe-pointer=non-leaf -ffp-contract=on -fno-rounding-math -mconstructor-aliases -funwind-tables=2 -enable-tlsdesc -target-cpu generic -target-feature +v8a -target-feature +fp-armv8 -target-feature +neon -target-feature +fix-cortex-a53-835769 -target-abi aapcs -debugger-tuning=gdb -fdebug-compilation-dir=/data/data/com.termux/files/home/Chromo -v -fcoverage-compilation-dir=/data/data/com.termux/files/home/Chromo -resource-dir /data/data/com.termux/files/usr/lib/clang/21 -isysroot /data/data/com.termux/files/usr/bin/../.. -internal-isystem /data/data/com.termux/files/usr/lib/clang/21/include -internal-isystem /data/data/com.termux/files/usr/bin/../../usr/local/include -internal-externc-isystem /data/data/com.termux/files/usr/bin/../../usr/include/aarch64-linux-android -internal-externc-isystem /data/data/com.termux/files/usr/bin/../../include -internal-externc-isystem /data/data/com.termux/files/usr/bin/../../usr/include -ferror-limit 19 -femulated-tls -fno-signed-char -fgnuc-version=4.2.1 -fskip-odr-check-in-gmf -target-feature +outline-atomics -D__GCC_HAVE_DWARF2_CFI_ASM=1 -o - -x c -
+clang -cc1 version 21.1.8 based upon LLVM 21.1.8 default target aarch64-unknown-linux-android24
+ignoring nonexistent directory "/data/data/com.termux/files/usr/bin/../../usr/local/include"
+ignoring nonexistent directory "/data/data/com.termux/files/usr/bin/../../include"
+#include "..." search starts here:
+#include <...> search starts here:
+ /data/data/com.termux/files/usr/lib/clang/21/include
+ /data/data/com.termux/files/usr/bin/../../usr/include/aarch64-linux-android
+ /data/data/com.termux/files/usr/bin/../../usr/include
+End of search list.
+# 1 "<stdin>"
+# 1 "<built-in>" 1
+# 1 "<built-in>" 3
+# 427 "<built-in>" 3
+# 1 "<command line>" 1
+# 1 "<built-in>" 2
+# 1 "<stdin>" 2
+
+
+=== LIBC HEADER CHECK ===
+libc_header_exit=0
+
+=== SHARED LIBRARY SMOKE TEST ===
+shared_library_compile_exit=0
+ELF Header:
+  Magic:   7f 45 4c 46 02 01 01 00 00 00 00 00 00 00 00 00
+  Class:                             ELF64
+  Data:                              2's complement, little endian
+  Version:                           1 (current)
+  OS/ABI:                            UNIX - System V
+  ABI Version:                       0
+  Type:                              DYN (Shared object file)
+  Machine:                           AArch64
+  Version:                           0x1
+  Entry point address:               0x0
+  Start of program headers:          64 (bytes into file)
+  Start of section headers:          3816 (bytes into file)
+  Flags:                             0x0
+  Size of this header:               64 (bytes)
+  Size of program headers:           56 (bytes)
+  Number of program headers:         8
+  Size of section headers:           64 (bytes)
+  Number of section headers:         23
+  Section header string table index: 21
+Dynamic section at offset 0x638 contains 24 entries:
+  Tag                Type           Name/Value
+  0x000000000000001d (RUNPATH)      Library runpath: [/data/data/com.termux/files/usr/bin/../../usr/lib]
+  0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+  0x000000000000001e (FLAGS)        BIND_NOW 
+  0x000000006ffffffb (FLAGS_1)      NOW 
+  0x0000000000000007 (RELA)         0x3e8
+  0x0000000000000008 (RELASZ)       72 (bytes)
+  0x0000000000000009 (RELAENT)      24 (bytes)
+  0x000000006ffffff9 (RELACOUNT)    3
+  0x0000000000000017 (JMPREL)       0x430
+  0x0000000000000002 (PLTRELSZ)     72 (bytes)
+  0x0000000000000003 (PLTGOT)       0x47b8
+  0x0000000000000014 (PLTREL)       RELA
+  0x0000000000000006 (SYMTAB)       0x298
+  0x000000000000000b (SYMENT)       24 (bytes)
+  0x0000000000000005 (STRTAB)       0x360
+  0x000000000000000a (STRSZ)        132 (bytes)
+  0x000000006ffffef5 (GNU_HASH)     0x340
+  0x000000000000001a (FINI_ARRAY)   0x4628
+  0x000000000000001c (FINI_ARRAYSZ) 16 (bytes)
+  0x000000006ffffff0 (VERSYM)       0x310
+  0x000000006ffffffe (VERNEED)      0x31c
+  0x000000006fffffff (VERNEEDNUM)   1
+  0x0000000000000000 (NULL)         0x0
+bb86473c9026f8ee9c75d8ce5784a3d11d1c9a1a8e0a08558f1f1f740ef6ced0  /data/data/com.termux/files/home/Chromo/build-m17.9-r2b-r3/toolchain-test/libchromo_probe.so
+
+=== NDK / SDK ENVIRONMENT ===
+ANDROID_NDK_HOME=unset
+ANDROID_NDK_ROOT=unset
+ANDROID_HOME=unset
+ANDROID_SDK_ROOT=unset
+
+=== GN / NINJA ===
+/data/data/com.termux/files/usr/bin/gn
+2603 (938087829fcb)
+/data/data/com.termux/files/usr/bin/ninja
+1.13.2

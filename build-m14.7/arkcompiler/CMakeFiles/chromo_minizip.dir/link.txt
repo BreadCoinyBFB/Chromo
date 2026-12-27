@@ -1,0 +1,2 @@
+/data/data/com.termux/files/usr/bin/llvm-ar qc libchromo_minizip.a CMakeFiles/chromo_minizip.dir/__/third_party/zlib/contrib/minizip/ioapi.c.o CMakeFiles/chromo_minizip.dir/__/third_party/zlib/contrib/minizip/unzip.c.o CMakeFiles/chromo_minizip.dir/__/third_party/zlib/contrib/minizip/zip.c.o
+/data/data/com.termux/files/usr/bin/llvm-ranlib libchromo_minizip.a

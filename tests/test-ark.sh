@@ -18,13 +18,11 @@ if [ -x $B/es2abc ]; then
   out=$($B/chromo run-bytecode $T/js.abc 2>/dev/null); rc=$?
   [ "$rc" = 0 ] && [ "$out" = "$(printf 'hello from es2abc\nfib(20)=6765')" ] && ok "es2abc js: exact output + exit 0" || bad "es2abc js output/exit ($rc): $out"
   echo "INFO es2abc bytecode versions: $($B/es2abc --bc-version 2>&1 | head -1) / min $($B/es2abc --bc-min-version 2>&1 | head -1)"
-  # ArkTS-subset fixture: OBSERVE (not asserted until verified on the device)
+  # ArkTS-subset fixture (TypeScript-compatible; copied to .ts, compiled with --extension ts). Verified on the device.
   cp arkts/hello-world/entry.ets $T/entry.ts
-  for FL in "--extension ts" ""; do
-    rm -f $T/ets.abc; $B/es2abc $FL --output $T/ets.abc $T/entry.ts >/dev/null 2>&1
-    if [ -s $T/ets.abc ]; then echo "OBSERVE arkts fixture compiled with flags '$FL':"; $B/chromo run-bytecode $T/ets.abc 2>&1 | sed 's/^/    /'; break; fi
-  done
-  [ -s $T/ets.abc ] || echo "OBSERVE arkts fixture: es2abc did not produce output"
+  $B/es2abc --extension ts --output $T/ets.abc $T/entry.ts >/dev/null 2>&1 && [ -s $T/ets.abc ] && ok "es2abc compiles the ArkTS-subset fixture" || bad "es2abc compile arkts fixture"
+  out=$($B/chromo run-bytecode $T/ets.abc 2>/dev/null); rc=$?
+  [ "$rc" = 0 ] && [ "$out" = "$(printf 'hello from the ArkTS fixture\nfib(20)=6765')" ] && ok "arkts fixture: exact output + exit 0" || bad "arkts fixture output/exit ($rc): $out"
 else echo "SKIP es2abc tests (build/es2abc missing)"; fi
 
 # chromo-side validation (does not reach the VM)

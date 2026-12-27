@@ -1,0 +1,756 @@
+Chromo M17.9 R1 — Build-root and GN graph audit
+Generated: Sat Dec 26 11:57:06 PST 2026
+Host: Linux localhost 6.18.21-android17-5-p616b66b-abogkiA066BXXS9DZK2-4k #1 SMP PREEMPT Tue Nov 17 04:41:58 UTC 2026 aarch64 Android
+HOME: /data/data/com.termux/files/home
+CHROMO_ROOT: /data/data/com.termux/files/home/Chromo
+Purpose: read-only discovery; no build or source mutation is performed.
+
+===== TOOL AVAILABILITY =====
+git: /data/data/com.termux/files/usr/bin/git
+repo: NOT FOUND
+gn: NOT FOUND
+ninja: /data/data/com.termux/files/usr/bin/ninja
+  version: 1.13.2
+hb: NOT FOUND
+python3: /data/data/com.termux/files/usr/bin/python3
+  version: Python 3.14.10
+python: /data/data/com.termux/files/usr/bin/python
+cmake: /data/data/com.termux/files/usr/bin/cmake
+  version: cmake version 4.5.1
+  version: 
+clang: /data/data/com.termux/files/usr/bin/clang
+  version: clang version 21.1.8
+  version: Target: aarch64-unknown-linux-android24
+clang++: /data/data/com.termux/files/usr/bin/clang++
+  version: clang version 21.1.8
+  version: Target: aarch64-unknown-linux-android24
+make: /data/data/com.termux/files/usr/bin/make
+
+===== CANDIDATE SOURCE ROOTS =====
+FOUND: /data/data/com.termux/files/home/Chromo
+FOUND: /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine
+
+===== GIT CHECKOUTS AND PINNED REVISIONS =====
+CHECKOUT: /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine
+  branch: 
+  commit: 0fbc1ee935716b676dbbcd3d0bb1f10301e2214d
+  status: 
+ACE_SOURCE: /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine
+ACE_COMMIT: 0fbc1ee935716b676dbbcd3d0bb1f10301e2214d
+
+===== OPENHARMONY BUILD ROOT MARKERS =====
+-- scan root: /data/data/com.termux/files/home/Chromo
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/abc2program/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/abc2program/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/ark_guard/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/ark_guard/abckit_wrapper/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/ark_guard/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/arkplatform/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/arkplatform/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/assembler/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/assembler/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/bytecode_optimizer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/bytecode_optimizer/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/common_interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/common_runtime/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/common_runtime/common_components/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/compiler/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/compiler/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/disassembler/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/disassembler/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/isa/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libabckit/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libabckit/abckit/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libabckit/src/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libabckit/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libark_defect_scan_aux/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libpandabase/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libpandabase/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libpandafile/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libpandafile/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libziparchive/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/libziparchive/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/panda/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/panda_guard/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/panda_guard/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/platforms/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/abc2program/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/assembler/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/bytecode_optimizer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/compiler/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/cross_values/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/disassembler/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/dprof/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/irtoc/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/isa/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/libarkbase/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/libarkfile/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/libllvmbackend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/libziparchive/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/panda/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/pandastdlib/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/runtime/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/static_core/static_linker/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/taihe/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/tests/fuzztest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/verifier/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_runtime_core/verifier/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/common_components/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/compiler_service/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/compiler_service/test/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/ecmascript/compiler/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/ecmascript/js_vm/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/ecmascript/quick_fix/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/ecmascript/tests/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/ecmascript/sdk/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/etc/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/aottest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/deopttest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/executiontest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/fuzztest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/jittest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/moduletest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/perform/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/pgotypeinfer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/quickfix/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_runtime/test/regresstest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/arkguard/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/es2panda/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/es2panda/test/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/es2panda/unittest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/ets2panda/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/ets2panda/aot/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/ets2panda/bindings/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/ets2panda/declgen_ets2ts/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/ets2panda/linter/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/ets2panda/lsp/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/legacy_bin/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkcompiler_ets_frontend/merge_abc/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/bounds_checking_function/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/zlib/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/navpushpathhelper/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/arcbutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/arcslider/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/assembled_advanced_ui_component/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/chip/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/chipgroup/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/counter/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/downloadfilebutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/foldsplitcontainer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/formmenu/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/fullscreenlaunchcomponent/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/multinavigation/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/popup/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/segmentbutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/segmentbuttonv2/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/selectionmenu/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_alphabet_indexer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_list/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_scroll_bar/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_swiper/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/movingphoto/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/movingphoto_ani/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/compatible/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/interfaces/ets/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/interfaces/inner_api/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/interfaces/native/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/test/benchmark/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/test/unittest/BUILD.gn
+-- scan root: /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/capability/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/pa_engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/ui_session/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/osal/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/sa_profile/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/services/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/services/etc/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/services/uiservice/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/tools/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/tools/raw_input_injector/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/entrance/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/entrance/samples/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/external/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/inspector/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/osal/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/sdk/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/arcbutton/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/arcslider/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/chip/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/chipgroup/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/composelistitem/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/composetitlebar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/counter/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/dialog/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/dialogv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/downloadfilebutton/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/editabletitlebar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/exceptionprompt/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/filter/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/foldsplitcontainer/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/formmenu/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/fullscreenlaunchcomponent/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/gridobjectsortcomponent/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/imageGeneratorDialog/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/multinavigation/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/navpushpathhelper/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/popup/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/progressbutton/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/progressbuttonv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/segmentbutton/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/segmentbuttonv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/selectionmenu/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/selecttitlebar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/splitlayout/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/subheader/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/subheaderv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/swiperefresher/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/tabtitlebar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/toolbar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/toolbarv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/treeview/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/arcbutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/arcslider/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/assembled_advanced_ui_component/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/chip/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/chipgroup/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/counter/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/downloadfilebutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/foldsplitcontainer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/formmenu/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/fullscreenlaunchcomponent/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/multinavigation/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/popup/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/segmentbutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/segmentbuttonv2/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/selectionmenu/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_alphabet_indexer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_list/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_scroll_bar/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_swiper/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/movingphoto/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/movingphoto_ani/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/base64/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/i18n/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/network/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/resource/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/arkoala/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/card_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/cj_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/codec/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/common/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/common/accessibility/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/declarative_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/declarative_frontend/ark_node/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/js_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/js_frontend/engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/plugin_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/test/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/compatible/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/accessibility/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/accessibility/js_inspector/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/animation/test/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/ability_component/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/align/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/arc/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/box/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/bubble/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/button/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/calendar/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/checkable/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/clip/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/common/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/container_modal/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/counter/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/coverage/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/custom_dialog/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/data_panel/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/dialog/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/dialog_modal/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/dialog_tween/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/display/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/divider/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/drag_bar/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/drop_filter/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/flex/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/focus_animation/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/focus_collaboration/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/focusable/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/font/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/foreach/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/form/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/gesture_listener/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/grid/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/grid_layout/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/hyperlink/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/ifelse/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/image/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/indexer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/menu/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/mouse_listener/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/multimodal/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/navigation_bar/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/navigator/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/option/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/overlay/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/padding/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/page/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/page_transition/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/panel/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/plugin/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/popup/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/positioned/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/progress/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/proxy/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/relative_container/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/remote_window/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/rich_text/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/root/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/scene_viewer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/scoring/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/components/scroll/BUILD.gn
+
+===== GENERATED GN/NINJA GRAPHS =====
+GRAPH: /data/data/com.termux/files/home/Chromo/build-m14.9/build.ninja
+  target: CMakeFiles/chromo.dir/chromo/runtime/surface.cpp.o: CXX_COMPILER__chromo_unscanned_Release
+  target: CMakeFiles/chromo.dir/chromo/runtime/arkui.cpp.o: CXX_COMPILER__chromo_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkbase.dir/__/third_party/arkcompiler_runtime_core/libpandabase/os/stacktrace_stub.cpp.o: CXX_COMPILER__chromo_arkbase_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkbase.dir/__/third_party/arkcompiler_runtime_core/libpandabase/trace/trace.cpp.o: CXX_COMPILER__chromo_arkbase_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkbase.dir/__/third_party/arkcompiler_runtime_core/platforms/unix/libpandabase/trace.cpp.o: CXX_COMPILER__chromo_arkbase_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/dfx/stackinfo/async_stack_trace.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/mem/cms_mem/slot_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/mem/linear_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/mem/shared_heap/shared_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/mem/space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/mem/sparse_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/mem/work_space_chunk.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/module/js_module_namespace.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/ohos/adapter/modulemanager/module_pkg_parser.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/ohos/js_pandafile_snapshot_interfaces.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/ohos/module_snapshot_interfaces.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/ecmascript/platform/unix/ohos/backtrace.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/common_components/heap/space/from_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/common_components/heap/space/large_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/common_components/heap/space/nonmovable_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/common_components/heap/space/old_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/common_components/heap/space/to_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_arkruntime.dir/__/third_party/arkcompiler_ets_runtime/common_components/heap/space/young_space.cpp.o: CXX_COMPILER__chromo_arkruntime_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/binder/binder.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/binder/declaration.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/binder/scope.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/binder/variable.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/catchTable.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/condition.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/destructuring.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/hoisting.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/iterators.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/lexenv.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/literals.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/lreference.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/base/optionalChain.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/compileQueue.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/compilerContext.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/compilerImpl.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/dynamicContext.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/emitter/commonjs.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/emitter/emitter.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/emitter/moduleRecordEmitter.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/envScope.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/function.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/inlineCache.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/labelTarget.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/pandagen.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/regAllocator.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/regScope.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/core/switchBuilder.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/debugger/debuginfoDumper.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/function/asyncFunctionBuilder.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/function/asyncGeneratorFunctionBuilder.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/function/functionBuilder.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/compiler/function/generatorFunctionBuilder.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/es2panda.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/astDump.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/annotation.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/catchClause.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/classDefinition.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/classProperty.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/classStaticBlock.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/decorator.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/metaProperty.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/methodDefinition.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/property.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/scriptFunction.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/spreadElement.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/base/templateElement.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/arrayExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/arrowFunctionExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/assignmentExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/awaitExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/binaryExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/callExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/chainExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/classExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/conditionalExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/functionExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/identifier.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/importExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/literal.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/literals/bigIntLiteral.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/literals/booleanLiteral.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/literals/nullLiteral.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/literals/numberLiteral.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/literals/regExpLiteral.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/literals/stringLiteral.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/literals/taggedLiteral.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/memberExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/newExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/objectExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/omittedExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/privateIdentifier.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/sequenceExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/superExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/taggedTemplateExpression.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+  target: arkcompiler/CMakeFiles/chromo_es2panda_lib.dir/__/third_party/arkcompiler_ets_frontend/es2panda/ir/expressions/templateLiteral.cpp.o: CXX_COMPILER__chromo_es2panda_lib_unscanned_Release
+TOTAL_GENERATED_GRAPHS_FOUND: 1
+
+===== ACE GN IMPORTS AND BUILD DECLARATIONS =====
+Ace BUILD.gn files (up to 120):
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/build/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/capability/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/pa_engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/pa_engine/engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/pa_engine/engine/jsi/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/ui_session/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/entrance/ui_session/test/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/osal/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/sa_profile/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/services/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/services/etc/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/services/uiservice/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/tools/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/ohos/tools/raw_input_injector/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/entrance/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/entrance/samples/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/external/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/inspector/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/osal/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/adapter/preview/sdk/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/arcbutton/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/arcslider/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/chip/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/chipgroup/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/composelistitem/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/composetitlebar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/counter/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/dialog/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/dialogv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/downloadfilebutton/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/editabletitlebar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/exceptionprompt/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/filter/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/foldsplitcontainer/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/formmenu/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/fullscreenlaunchcomponent/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/gridobjectsortcomponent/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/imageGeneratorDialog/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/multinavigation/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/navpushpathhelper/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/popup/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/progressbutton/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/progressbuttonv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/segmentbutton/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/segmentbuttonv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/selectionmenu/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/selecttitlebar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/splitlayout/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/subheader/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/subheaderv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/swiperefresher/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/tabtitlebar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/toolbar/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/toolbarv2/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/treeview/interfaces/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/arcbutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/arcslider/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/assembled_advanced_ui_component/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/chip/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/chipgroup/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/counter/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/downloadfilebutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/foldsplitcontainer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/formmenu/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/fullscreenlaunchcomponent/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/multinavigation/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/popup/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/segmentbutton/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/segmentbuttonv2/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/selectionmenu/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/build/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_alphabet_indexer/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_list/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_scroll_bar/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/arc_swiper/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/movingphoto/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/movingphoto_ani/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/base64/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/i18n/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/network/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/base/resource/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/arkoala/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/koala_projects/arkoala-arkts/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/koala_projects/incremental/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/koala_projects/incremental/common/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/koala_projects/incremental/compat/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/koala_projects/incremental/public/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/koala_projects/incremental/runtime/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/koala_projects/inner_api/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/arkts_frontend/koala_projects/interop/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/card_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/cj_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/codec/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/common/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/common/accessibility/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/declarative_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/declarative_frontend/ark_component/components/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/declarative_frontend/ark_node/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/declarative_frontend/engine/jsi/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/declarative_frontend/state_mgmt/test/unittest/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/js_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/js_frontend/engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/js_frontend/engine/jsi/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/plugin_frontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/test/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/bridge/test/unittest/pluginfrontend/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/compatible/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/accessibility/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/accessibility/js_inspector/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/animation/test/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/frameworks/core/animation/test/unittest/framework/BUILD.gn
+External GN imports referenced by Ace (up to 160 unique lines):
+  import("$ace_root/frameworks/bridge/cj_frontend/platform.gni")
+  import("$ace_root/frameworks/core/components_ng/components.gni")
+  import("$ace_root/frameworks/core/components_ng/components_plugin.gni")
+  import("$native_root/common_sources.gni")
+  import("$native_root/generated/interface/node_interface.gni")
+  import("../../../build/uicast.gni")
+  import("../../capi_common.gni")
+  import("../../components.gni")
+  import("../capi_common.gni")
+  import("./common.gni")
+  import("./compat.gni")
+  import("./components.gni")
+  import("./incremental_public.gni")
+  import("./interop.gni")
+  import("./link_abc.gni")
+  import("./runtime.gni")
+  import("//build/config/clang/clang.gni")
+  import("//build/config/components/ets_frontend/es2abc_config.gni")
+  import("//build/config/components/ets_frontend/ets2abc_config.gni")
+  import("//build/config/components/ets_frontend/ets2abc_config.gni")
+  import("//build/config/components/idl_tool/idl.gni")
+  import("//build/ohos.gni")
+  import("//build/ohos.gni")
+  import("//build/ohos/ace/ace_args.gni")
+  import("//build/ohos/sa_profile/sa_profile.gni")
+  import("//build/ohos_var.gni")
+  import("//build/templates/abc/ohos_abc.gni")
+  import("//build/test.gni")
+  import("//foundation/arkui/ace_engine/ace_config.gni")
+  import("//foundation/arkui/ace_engine/ace_config.gni")
+  import("//foundation/arkui/ace_engine/adapter/ohos/build/common.gni")
+  import("//foundation/arkui/ace_engine/adapter/ohos/services/uiservice/uiservicems.gni")
+  import("//foundation/arkui/ace_engine/adapter/preview/build/config.gni")
+  import("//foundation/arkui/ace_engine/adapter/preview/sdk/sharedlib_config.gni")
+  import("//foundation/arkui/ace_engine/build/ace_ext.gni")
+  import("//foundation/arkui/ace_engine/build/ace_gen_obj.gni")
+  import("//foundation/arkui/ace_engine/build/ace_lib.gni")
+  import("//foundation/arkui/ace_engine/build/uicast.gni")
+  import("//foundation/arkui/ace_engine/frameworks/bridge/declarative_frontend/npm_op/npm_op.gni")
+  import("//foundation/arkui/ace_engine/frameworks/core/components_ng/components.gni")
+  import("//foundation/arkui/ace_engine/interfaces/napi/kits/napi_lib.gni")
+  import("//foundation/arkui/ace_engine/test/unittest/ace_unittest.gni")
+  import("advanced_ui_component.gni")
+  import("capi/capi_common.gni")
+  import("common.gni")
+  import("component_test.gni")
+  import("config.gni")
+  import("files_to_watch.gni")
+  import("modifiers.gni")
+  import("napi_lib.gni")
+  import("preview_common.gni")
+Top-level Ace GN files:
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/ace_config.gni
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component/advanced_ui_component.gni
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/advanced_ui_component_static/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/build/BUILD.gn
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/build/ace_ext.gni
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/build/ace_gen_obj.gni
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/build/ace_gen_sa_dialog_js.gni
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/build/ace_lib.gni
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/build/uicast.gni
+  /data/data/com.termux/files/home/Chromo/third_party/arkui_ace_engine/component_ext/BUILD.gn
+
+===== CHROMO M17.9 BUILD CONFIGURATION REFERENCES =====
+/data/data/com.termux/files/home/Chromo/CMakeLists.txt:57:option(CHROMO_BUILD_ARK "Build pinned OpenHarmony Ark components (see docs/dependency-report.md)" OFF)
+/data/data/com.termux/files/home/Chromo/CMakeLists.txt:73:option(CHROMO_ENABLE_ACE_ENGINE "Link verified upstream OpenHarmony Ace Engine artifacts" OFF)
+/data/data/com.termux/files/home/Chromo/CMakeLists.txt:74:set(CHROMO_ACE_ROOT "${CMAKE_SOURCE_DIR}/third_party/arkui_ace_engine" CACHE PATH "Pinned OpenHarmony Ace Engine source root")
+/data/data/com.termux/files/home/Chromo/scripts/build-ark.sh:2:# Restore the pinned OpenHarmony sources and build the genuine Ark VM + pandasm for Termux/AArch64.
+/data/data/com.termux/files/home/Chromo/scripts/build-ark.sh:8:REF=OpenHarmony-v6.1-Release
+/data/data/com.termux/files/home/Chromo/scripts/build-ark.sh:22:# Restore all five repositories at the recorded OpenHarmony release tag when any are absent.
+/data/data/com.termux/files/home/Chromo/scripts/build-ark.sh:27:  say "Fetching pinned OpenHarmony sources ($REF)"
+/data/data/com.termux/files/home/Chromo/scripts/build-ark.sh:47:say 'Configuring Chromo + OpenHarmony Ark runtime'
+/data/data/com.termux/files/home/Chromo/scripts/build-chromo.sh:2:# One-command, pinned OpenHarmony Ark toolchain + Chromo build for Termux/aarch64.
+/data/data/com.termux/files/home/Chromo/scripts/build-chromo.sh:9:REF=${CHROMO_ARK_REF:-OpenHarmony-v6.1-Release}
+/data/data/com.termux/files/home/Chromo/scripts/build-chromo.sh:20:echo "[1/8] Restoring pinned OpenHarmony sources ($REF)"
+/data/data/com.termux/files/home/Chromo/scripts/gen-base.sh:2:# Stage 1: run OpenHarmony runtime_core's Ruby/ERB generators for libpandabase.
+/data/data/com.termux/files/home/Chromo/scripts/gen-base.sh:12:# Ruby >= 3.5 no longer ships ostruct; use our shim (does not modify OpenHarmony sources).
+/data/data/com.termux/files/home/Chromo/scripts/pin-sources.sh:2:# Restore pinned OpenHarmony source worktrees and record exact commits.
+/data/data/com.termux/files/home/Chromo/scripts/pin-sources.sh:3:# Usage: scripts/pin-sources.sh OpenHarmony-v6.1-Release
+/data/data/com.termux/files/home/Chromo/scripts/pin-sources.sh:5:REF=${1:?usage: pin-sources.sh <tag, e.g. OpenHarmony-v6.1-Release>}
+/data/data/com.termux/files/home/Chromo/scripts/rubyshim/erb_compat.rb:2:# OpenHarmony's isa/gen.rb uses; Ruby >= 3.2 only accepts keyword arguments.
+/data/data/com.termux/files/home/Chromo/scripts/rubyshim/ostruct.rb:2:# Only used to run OpenHarmony's isa/gen.rb template generators; behaviour follows stdlib OpenStruct
+/data/data/com.termux/files/home/Chromo/scripts/m14.9-increment-12-runtime-probe.sh:23:  echo "Build Chromo with CHROMO_BUILD_ARK=ON using the pinned OpenHarmony sources first." >&2
+/data/data/com.termux/files/home/Chromo/scripts/verify-pinned-ark-sources.sh:2:# Verify the exact OpenHarmony-v6.1-Release worktrees restored by pin-sources.sh.
+/data/data/com.termux/files/home/Chromo/scripts/verify-pinned-ark-sources.sh:38:echo '[M14.9] all five OpenHarmony-v6.1-Release source revisions verified'
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:43:    """Find generated Ninja graphs in Chromo and likely sibling OpenHarmony roots.
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:45:    A standalone Ace checkout does not itself provide the OpenHarmony build
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:52:    for name in ('OpenHarmony', 'openharmony', 'ohos', 'HarmonyOS', 'harmonyos'):
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:107:    for candidate in root.glob('**/arkui_ace_engine/BUILD.gn'):
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:143:def _ace_graph_evidence(build, diagnostics, candidates):
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:149:        lines.extend(f"{d['path']} (ninja_ok={d['ninja_ok']}, ace_outputs={d['ace_outputs']})" for d in diagnostics)
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:150:    lines.append('A standalone third_party/arkui_ace_engine checkout is insufficient: Ace Engine BUILD.gn imports the OpenHarmony build system and dependencies.')
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:151:    lines.append('Required: an OpenHarmony source root with build.sh, the matching foundation/arkui/ace_engine checkout, and its generated out/<product>/build.ninja graph for ace_engine.')
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:152:    lines.append('No target or library was fabricated; generate the real graph from the OpenHarmony root before retrying.')
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:158:    ap.add_argument('--ace-root', type=Path, default=Path('third_party/arkui_ace_engine'))
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:177:    check('pinned_ace_source_present', (ace / 'BUILD.gn').is_file(), ace)
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:195:        candidates.sort(key=lambda t: (0 if any(k in t.lower() for k in ('ace_engine', 'ace_pipeline', 'declarative_frontend')) else 1, t))
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:200:        check('ace_gn_graph_ready', bool(units), _ace_graph_evidence(build, build_diagnostics, candidates))
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:272:              'limitations':['Automatic mode builds only actual Ace shared-object outputs exposed by a generated OpenHarmony GN/Ninja graph.',
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:273:                             'A standalone Ace repository checkout is not a complete OpenHarmony build root; the required OpenHarmony build.sh/dependency tree and generated product graph must exist.',
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-ace-build-link.py:284:            print(f"  {item['path']}: {item['ace_outputs']} Ace-like shared outputs; ninja_ok={item['ninja_ok']}")
+/data/data/com.termux/files/home/Chromo/scripts/m17.10-arkui-execution.py:70:    ace=root/'third_party/arkui_ace_engine'
+/data/data/com.termux/files/home/Chromo/scripts/m17.10-arkui-execution.py:79:    add('ace_source_checkout',(ace/'BUILD.gn').is_file(),ace)
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r2-ace-platform-audit.py:8:ace = chromo / "third_party" / "arkui_ace_engine"
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r2-ace-platform-audit.py:16:    "ace_config.gni",
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r2-ace-platform-audit.py:18:    "build/ace_lib.gni",
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:2:# Chromo M17.9 R1 — read-only OpenHarmony/Ace build-root discovery.
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:43:  "$HOME_DIR/OpenHarmony" "$HOME_DIR/openharmony" "$HOME_DIR/ohos" \
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:44:  "$HOME_DIR/OpenHarmony-v6.1-Release" "$HOME_DIR/openharmony-v6.1" \
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:45:  "$HOME_DIR/arkui_ace_engine" "$CHROMO_ROOT/third_party/arkui_ace_engine" \
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:46:  "$HOME_DIR/storage/shared/OpenHarmony" "$HOME_DIR/storage/shared/openharmony"; do
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:63:ACE="$CHROMO_ROOT/third_party/arkui_ace_engine"
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:67:  if [ -f "$CHROMO_ROOT/third_party/arkui_ace_engine/PINNED_REVISION" ]; then
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:69:    sed -n '1,12p' "$CHROMO_ROOT/third_party/arkui_ace_engine/PINNED_REVISION" | sed 's/^/  /' >> "$TMP"
+/data/data/com.termux/files/home/Chromo/scripts/m17.9-r1-buildroot-audit.sh:116:  grep -RInE 'arkui_ace_engine|ace_pipeline|CHROMO_BUILD_ACE|ace.*(gn|ninja)|GN_ROOT|OHOS_ROOT|OpenHarmony' \
+/data/data/com.termux/files/home/Chromo/docs/ARK-ISA-SOURCE.md:3:Chromo's current decoder increment is cross-checked against the official OpenHarmony ArkCompiler Runtime Core ISA definition:
+/data/data/com.termux/files/home/Chromo/docs/INSTALL-TERMUX.md:9:    scripts/pin-sources.sh OpenHarmony-v6.1-Release
+/data/data/com.termux/files/home/Chromo/docs/M10.1-M10.3-API-ARCHITECTURE-REGISTRY-RESOLUTION.md:5:This batch introduces a bounded compatibility-layer descriptor system. It advances the earlier M3 metadata-only HarmonyOS namespace catalog into a structured registry with deterministic module IDs, version metadata, method descriptors, and explicit resolution diagnostics.
+/data/data/com.termux/files/home/Chromo/docs/M14.7-ARK-RUNTIME-FOUNDATION.md:5:M14.7 is not complete when Chromo can merely locate an executable. It requires the genuine OpenHarmony `ark_js_vm` runtime, built for Android/Termux AArch64 (Bionic), and a real ABC execution through Chromo's M14.7 host.
+/data/data/com.termux/files/home/Chromo/docs/M14.7-ARK-RUNTIME-FOUNDATION.md:9:`scripts/pin-sources.sh OpenHarmony-v6.1-Release` restores these OpenHarmony repositories at the release tag and records the resulting commit IDs in `arkcompiler/PINNED_REVISION`:
+/data/data/com.termux/files/home/Chromo/docs/M14.7-ARK-RUNTIME-FOUNDATION.md:40:`tests/m14.7_engine_acceptance.sh` assembles `tests/bytecode/hello.pa` using OpenHarmony's own `pandasm`, then runs the resulting ABC through `chromo runtime ark run` with `CHROMO_ARK_VM` explicitly set to the just-built OpenHarmony `ark_js_vm`. Acceptance requires exact output `hello from ark bytecode`, exit status zero, and Chromo's `COMPLETED` state.
+/data/data/com.termux/files/home/Chromo/docs/M14.7-M14.9-IMPLEMENTATION-STATUS.md:24:Added `scripts/build-chromo.sh` as the single source-build entry point for Termux/aarch64. It restores the pinned OpenHarmony repositories, runs all required Ruby/ISA/frontend generation and source extraction stages, configures the same CMake build tree, and builds `chromo`, `ark_js_vm`, `pandasm`, and `es2abc` as explicit targets. `scripts/termux-setup.sh` now installs the protobuf compiler required by the frontend generation stage. The script is syntax-checked, but cannot be executed in this offline authoring environment because the upstream Git repositories are not present and GitHub DNS/network access is unavailable.
+/data/data/com.termux/files/home/Chromo/docs/M14.7-M14.9-IMPLEMENTATION-STATUS.md:68:Added `chromo/runtime/ark_embed.cpp` and `include/chromo/ark_embed.h`. When `CHROMO_BUILD_ARK=ON` and the upstream `chromo_arkruntime` target is successfully generated, the Chromo executable now links the OpenHarmony `chromo_arkruntime` static library and compiles against its public JSNApi headers. The new `chromo hap ark-module <app.hap> <module.abc>` command extracts and validates the selected ABC member, creates an upstream `panda::EcmaVM` with `JSNApi::CreateJSVM`, calls `JSNApi::ExecuteModuleBuffer`, drains pending jobs, and destroys the VM.
+/data/data/com.termux/files/home/Chromo/docs/M14.7-M14.9-IMPLEMENTATION-STATUS.md:81:Fetched the pinned OpenHarmony `OpenHarmony-v6.1-Release` public headers through the GitHub connector and checked the bridge calls against the declarations. `jsnapi_expo.h` declares `CreateJSVM(const RuntimeOption &)`, `DestroyJSVM(EcmaVM *)`, `ExecuteModuleBuffer(EcmaVM *, const uint8_t *, int32_t, const std::string &, bool)`, `ExecutePendingJob(const EcmaVM *)`, and `PrintExceptionInfo(const EcmaVM *)`. `jsnapi.h` confirms `RuntimeOption::GC_TYPE::GEN_GC`, `SetGcType`, `SetEnableAsmInterpreter`, and `SetEnableBuiltinsLazy`. Header blob SHAs: `jsnapi.h` `5da4acae8af4477de514b777052a34c195b51f64`; `jsnapi_expo.h` `98078bd1a9b4eed73efa80affa312cbdcebeafe8`.
+/data/data/com.termux/files/home/Chromo/docs/M14.7-M14.9-IMPLEMENTATION-STATUS.md:95:A source review of the upstream `OpenHarmony-v6.1-Release` implementation found that `ExecuteModuleBuffer` derives its entry record from the module filename and cannot select the manifest-declared `MainAbility` record. It also found that `SetAssetPath` validates an ABC path, not an extracted directory, and that `ExecuteSecureWithOhmUrl` requires the OpenHarmony logical install-path form `/data/storage/el1/bundle/<module>/ets/modules.abc` plus an explicit `@bundle:<bundle>/<module>/<record>` URL. The earlier package-context bridge passed the wrong asset-path shape and did not provide an explicit Ability record; that code was incorrect for this purpose.
+/data/data/com.termux/files/home/Chromo/docs/M14.7-M14.9-IMPLEMENTATION-STATUS.md:245:`OpenHarmony-v6.1-Release` branch. The exact API surface includes
+/data/data/com.termux/files/home/Chromo/docs/M14.7-M14.9-IMPLEMENTATION-STATUS.md:269:The project owner restored the five pinned OpenHarmony-v6.1-Release
+/data/data/com.termux/files/home/Chromo/docs/M2.5-NATIVE-LIBRARY-REGISTRY.md:9:- `OpenHarmony system`: an OpenHarmony system library (currently identified by
+/data/data/com.termux/files/home/Chromo/docs/M2.5-NATIVE-LIBRARY-REGISTRY.md:18:symbols, execute constructors, or claim that OpenHarmony system libraries are
+/data/data/com.termux/files/home/Chromo/docs/M2.6-APPLICATION-INITIALIZATION.md:15:M2.6 does **not** launch an Ability, execute a HAP's module bundle, instantiate an Ark application runtime, load native libraries, implement OpenHarmony system APIs, or render ArkUI. ABC files are still candidates rather than symbol-resolved modules. The launch state is always reported as not started.
+/data/data/com.termux/files/home/Chromo/docs/M2.7-HAP-ACCEPTANCE.md:34:M2.7 does not launch the HAP, resolve Ark bytecode symbols, execute the Ability entry point, load packaged native libraries, provide OpenHarmony system APIs, or render ArkUI. The JSON report records `execution: not_started` and `native_loading: not_attempted`.
+/data/data/com.termux/files/home/Chromo/docs/M3.3-APPLICATION-ABILITY-FOUNDATION.md:18:- This is a native Chromo foundation and lifecycle model, not a complete OpenHarmony Ability implementation.
+/data/data/com.termux/files/home/Chromo/docs/M5.1.3-CLIENT-PIXEL-FORMAT.md:5:Source inspection found an interoperability gap: the server consumed and discarded `SetPixelFormat`, then always transmitted 32-bit little-endian pixels. It also ignored the rectangle coordinates in `FramebufferUpdateRequest` and always sent the full surface. A viewer that selected a different pixel format or requested a sub-rectangle could therefore reject the response and close the socket. This is a plausible cause, not a confirmed diagnosis of the RealVNC failure.
+/data/data/com.termux/files/home/Chromo/docs/M6.4-ABC-STRUCTURAL-ANALYSIS.md:37:OpenHarmony ArkCompiler Runtime Core, `docs/file_format.md`: https://github.com/openharmony/arkcompiler_runtime_core/blob/master/docs/file_format.md
+/data/data/com.termux/files/home/Chromo/docs/M6.6-ABC-CLASS-METADATA.md:19:OpenHarmony ArkCompiler Runtime Core, Panda Binary File Format: https://gitee.com/openharmony/arkcompiler_runtime_core/blob/master/docs/file_format.md
+/data/data/com.termux/files/home/Chromo/docs/M6.7-ABC-FIELD-METHOD-DECODER.md:42:The record layout follows the OpenHarmony ArkCompiler Runtime Core `docs/file_format.md` sections for Class, Field, Method, ClassTag, FieldTag, and MethodTag:
+/data/data/com.termux/files/home/Chromo/docs/M6.9-ABC-BYTECODE-WINDOW-INSPECTOR.md:13:The Ark ISA defines instruction formats and prefixes; this milestone deliberately avoids pretending that a raw byte window is a decoded instruction sequence. See the OpenHarmony Ark bytecode fundamentals and the runtime-core ISA source.
+/data/data/com.termux/files/home/Chromo/docs/M7.2-ABC-CODE-ITEM-DISCOVERY.md:20:The Code item header is parsed as four ULEB128 values in this order: `num_vregs`, `num_args`, `code_size`, and `tries_size`, followed by `code_size` instruction bytes and then try-block data. Method metadata uses the `CODE` tagged value to carry the Code item file offset. See the cited Ark bytecode format reference and the OpenHarmony Panda file-format documentation.
+/data/data/com.termux/files/home/Chromo/docs/M7.3-ABC-BYTECODE-DECODER.md:3:M7.3 adds a bounded instruction decoder for an explicitly limited subset of the OpenHarmony Ark/Panda ISA. The command is:
+/data/data/com.termux/files/home/Chromo/docs/INCREMENT-14.md:20:- M14.11: ArkUI (arkui_ace_engine) is not among the pinned sources; nothing renders the app's pages.
+/data/data/com.termux/files/home/Chromo/docs/compatibility-and-results.md:9:- Pinned OpenHarmony-v6.1-Release sources (runtime_core 66426da0, ets_runtime 82df239c, ets_frontend b8864e1d) build natively:
+/data/data/com.termux/files/home/Chromo/docs/compatibility-and-results.md:12:- `ark_js_vm` initializes the runtime: corrupt `.abc` files are rejected with OpenHarmony's own pandafile diagnostics (exit 134, VM's failure path).
+/data/data/com.termux/files/home/Chromo/docs/compatibility-and-results.md:17:`es2abc --output js_hello.abc tests/js/hello.js` (OpenHarmony frontend built from the pinned sources; ABC 13.0.1.0, 708 bytes) then
+/data/data/com.termux/files/home/Chromo/docs/dependency-report.md:6:## Pinned sources (tag `OpenHarmony-v6.1-Release`, shallow clones, recorded by `scripts/pin-sources.sh`)
+/data/data/com.termux/files/home/Chromo/docs/dependency-report.md:22:1. OpenHarmony builds with **GN + ninja inside the full OHOS tree**. ets_runtime has no CMake; runtime_core's CMake is stale (`libpandabase/CMakeLists.txt` missing).
+/data/data/com.termux/files/home/Chromo/docs/dependency-report.md:25:4. Code generation uses Ruby ERB templates (`isa/gen.rb` etc.). Termux Ruby 4.0 lacks `ostruct` and rejects legacy `ERB.new` arguments: shims in `scripts/rubyshim/` (OpenHarmony sources untouched).
+/data/data/com.termux/files/home/Chromo/docs/dependency-report.md:34:| 5 | **pandasm** (OpenHarmony assembler) | |
+/data/data/com.termux/files/home/Chromo/docs/dependency-report.md:35:| 6 | **es2abc** (OpenHarmony JS/TS frontend, es2panda) | optimizer OFF; one documented stand-in class |
+/data/data/com.termux/files/home/Chromo/docs/dependency-report.md:43:- Needs ICU libs at runtime (`libicuuc/i18n/data` from Termux). No OpenHarmony services (hilog, samgr, ...) are required.
+/data/data/com.termux/files/home/Chromo/docs/hap-inspection.md:13:For every `.so` archive member, Chromo extracts the bytes and reads its ELF class, machine architecture, program headers, dynamic section, dynamic string table, and all `DT_NEEDED` entries. Each dependency is printed. A dependency ending in `.z.so` is identified as an OpenHarmony system-library dependency and reported as unsupported by the current host compatibility layer.
+/data/data/com.termux/files/home/Chromo/docs/hap-inspection.md:15:A filename such as `libc++_shared.so` is not by itself evidence that the library uses the OpenHarmony system ABI. Chromo therefore does not label a native library unsupported merely because it is located under `libs/arm64-v8a/` or has a `.so` suffix. The ELF architecture and dependencies are reported as observed. This analysis does not prove that a library can be loaded successfully on the host; ABI/API compatibility and runtime loading remain separate checks.
+/data/data/com.termux/files/home/Chromo/docs/hap-inspection.md:40:`chromo resources <app.hap>` decodes the RestoolV2 resource index when present. The parser follows the OpenHarmony `ResourceTable` layout: a 128-byte version field and three 32-bit header fields (140 bytes total), `KEYS` configuration records, an `IDSS` resource-name/type index, a `DATA` metadata block containing per-resource configuration-to-payload offsets, and the trailing length-prefixed value pool. It bounds-checks every section and offset before reading. Each resource/configuration value is reported with its resource ID, type, name, and qualifier. Malformed or unsupported indexes return exit status 3 with a diagnostic. The legacy Restool v1 layout is not decoded yet.
+/data/data/com.termux/files/home/Chromo/docs/hap-inspection.md:42:The layout follows the public OpenHarmony resource manager parser/data structures (`global_resmgr_standard`, `frameworks/resmgr/src/utils/hap_parser.cpp`, `frameworks/resmgr/include/res_desc.h`, and `interfaces/inner_api/include/res_common.h`). The implementation is an independent bounds-checked parser; it does not embed or link the OpenHarmony resource manager.
+/data/data/com.termux/files/home/Chromo/docs/hap-inspection.md:96:The member must be selected explicitly because a HAP can contain multiple ABC files and this milestone does not infer the application's entry module or ability lifecycle. This command executes bytecode only; it does not initialize Stage abilities, provide OpenHarmony system services, load HAP native libraries, construct ArkUI, or render the application. A successful VM exit proves only that the selected bytecode ran under the configured Ark runtime. The VM must match the ABC version and be runnable on the host.
+/data/data/com.termux/files/home/Chromo/docs/hap-inspection.md:118:OpenHarmony runtime services. It deliberately does not guess an entry-point
+/data/data/com.termux/files/home/Chromo/docs/M14.9-CONTINUATION-PACKAGE.md:13:- Embedded OpenHarmony Ark bridge source using the secure OHM URL entry API.
+/data/data/com.termux/files/home/Chromo/docs/M14.9-CONTINUATION-PACKAGE.md:43:The build script fetches the pinned OpenHarmony sources and generates the
+/data/data/com.termux/files/home/Chromo/docs/M14.9-CONTINUATION-PACKAGE.md:120:OpenHarmony-v6.1-Release upstream header; no Ark-enabled build or runtime
+/data/data/com.termux/files/home/Chromo/docs/M14.9-INCREMENT-12-REAL-ARK-EXPORT-PROBE.md:7:build with the embedded OpenHarmony Ark runtime enabled.
+/data/data/com.termux/files/home/Chromo/docs/M14.9-CONSOLIDATED-SOURCE-STATUS.md:23:The archive does not contain the five pinned OpenHarmony source worktrees under `third_party/`. The host build therefore does not compile the embedded-Ark code path. The source identity test reports SKIP when those worktrees are absent. No original `Calc_Demo.hap` callback was executed in this environment.
+/data/data/com.termux/files/home/Chromo/docs/M14.9-CONSOLIDATED-SOURCE-STATUS.md:27:1. Ark-enabled compile/link against the exact pinned OpenHarmony revisions.
+/data/data/com.termux/files/home/Chromo/docs/bionic-adaptations.md:2:Each entry: symptom -> cause -> fix -> where. OpenHarmony sources are never edited.
+/data/data/com.termux/files/home/Chromo/docs/bionic-adaptations.md:21:7. **Clang 21 hard errors in OpenHarmony C++** (stage 3): `-Wc++11-narrowing` (enum values like -1 into size_t/uint16_t in global_env_*.h; ints in initializer lists) and `-Wmissing-template-arg-list-after-template-kw` are errors by default in Clang 21 but not in OHOS's older clang; `-w` does not silence them -> explicit `-Wno-...` flags in arkcompiler/CMakeLists.txt.
+/data/data/com.termux/files/home/Chromo/docs/bionic-adaptations.md:41:- Stage 4 (ark_js_vm, 558 compile jobs, 14 MB, AArch64/Bionic/linker64): BUILT. `ark_js_vm --help` prints the genuine option list; with a corrupt .abc it initializes the heap/builtins/pandafile loader and rejects the file with OpenHarmony's own diagnostics ("Invalid panda file ... missing or incomplete header"), exit 134 (SIGABRT, VM's own failure path). NOT yet run on valid bytecode. `chromo doctor`: all OK.
+/data/data/com.termux/files/home/Chromo/docs/bionic-adaptations.md:43:- Stage 5 (pandasm = OpenHarmony's own assembler, .pa -> .abc): written, UNTESTED. Correction to an earlier note: GN's "*_frontend_static" libraries are the same sources with different deps, not exception-enabled copies, so es2abc can reuse chromo_arkbase/chromo_arkfile.
+/data/data/com.termux/files/home/Chromo/docs/M14.9-ARK-INVOCATION-API-MAP.md:30:The pinned upstream `OpenHarmony-v6.1-Release` public JSNApi headers expose
+/data/data/com.termux/files/home/Chromo/docs/M14.9-ARK-INVOCATION-API-MAP.md:81:## Exact OpenHarmony-v6.1-Release export/call API declarations
+/data/data/com.termux/files/home/Chromo/docs/M14.9-ARK-INVOCATION-API-MAP.md:96:These declarations are from the exact `OpenHarmony-v6.1-Release` branch of
+/data/data/com.termux/files/home/Chromo/docs/M14.9-ARK-INVOCATION-API-MAP.md:112:Upstream header source: <https://github.com/openharmony/arkcompiler_ets_runtime/blob/OpenHarmony-v6.1-Release/ecmascript/napi/include/jsnapi_expo.h>
+/data/data/com.termux/files/home/Chromo/docs/M14.9-INCREMENT-10-PINNED-SOURCE-IDENTITY.md:7:pinned OpenHarmony repositories. This increment adds a reproducible source
+/data/data/com.termux/files/home/Chromo/docs/M14.9-INCREMENT-10-PINNED-SOURCE-IDENTITY.md:15:| `arkcompiler_runtime_core` | `66426da0babbd6ac55a9383540f585f01d7ef042` | `OpenHarmony-v6.1-Release` |
+/data/data/com.termux/files/home/Chromo/docs/M14.9-INCREMENT-10-PINNED-SOURCE-IDENTITY.md:16:| `arkcompiler_ets_runtime` | `82df239c077f028dfbae44adb708b23e02f3ae64` | `OpenHarmony-v6.1-Release` |
+/data/data/com.termux/files/home/Chromo/docs/M14.9-INCREMENT-10-PINNED-SOURCE-IDENTITY.md:17:| `arkcompiler_ets_frontend` | `b8864e1dcb328c29ae0577ff5552e7cfbfc76acc` | `OpenHarmony-v6.1-Release` |
+/data/data/com.termux/files/home/Chromo/docs/M14.9-INCREMENT-10-PINNED-SOURCE-IDENTITY.md:18:| `bounds_checking_function` | `61baa7a3eb9347efca58397d1d0504faa96d79f0` | `OpenHarmony-v6.1-Release` |
+/data/data/com.termux/files/home/Chromo/docs/M14.9-INCREMENT-10-PINNED-SOURCE-IDENTITY.md:19:| `zlib` | `0cf77473c9cf86828b6acce605875df81248fba5` | `OpenHarmony-v6.1-Release` |
+/data/data/com.termux/files/home/Chromo/docs/M14.12-CALC-DEMO-COMPATIBILITY.md:7:The native compatibility surface follows the public OpenHarmony Distributed Calculator sample's `Index.ets` structure and keypad mapping:
+/data/data/com.termux/files/home/Chromo/docs/M14.12-CALC-DEMO-COMPATIBILITY.md:34:This is a **native source-compatible compatibility surface**, not execution of the original HAP's ArkTS bytecode. It does not claim the embedded Ark VM, `@ohos.*` module registration, Ability bootstrap, original ArkUI component tree, or original ArkTS event handlers are accepted. The real HAP execution path remains blocked until the pinned OpenHarmony Ark runtime is built and the HarmonyOS framework modules are implemented.
+/data/data/com.termux/files/home/Chromo/docs/M14.9-M14.12-RELEASE-TRACKER.md:42:M14.10, M14.11, and the M14.12 VNC transport increment are host-side implementations, but this tracker does not claim M14.9, M14.10, M14.11, M14.12, or the Chromo release is complete. No host-only build or source contract is evidence of Ark-enabled execution. The saved source archive does not include the five pinned OpenHarmony worktrees; they must be restored on-device for the Ark-enabled build and runtime acceptance.
+/data/data/com.termux/files/home/Chromo/docs/M14.11-ARK-VM-NATIVE-BRIDGE.md:18:The pinned `jsnapi_expo.h` public API exposes `FunctionRef::New`, `ObjectRef::Set`, `JSNApi::GetGlobalObject`, and `JSNApi::ExecuteNativeModule`, but does not expose a public `RegisterNativeModule()` API. This increment therefore creates a real callable VM-global native bridge, not an implementation of the HarmonyOS native module loader. It does **not** make existing `import ... from '@ohos.*'` statements resolve automatically. A future module-loader integration must use the actual OpenHarmony native-module registration mechanism rather than an invented JSNApi call.
+/data/data/com.termux/files/home/Chromo/docs/M17.9-R2-ANDROID-ACE-PORT-DESIGN.md:6:The root build imports the OpenHarmony build system (`//build/ohos.gni`) and the
+/data/data/com.termux/files/home/Chromo/docs/M17.9-R2-ANDROID-ACE-PORT-DESIGN.md:12:not a drop-in Android port: its entrance/OSAL dependency graph includes OpenHarmony
+/data/data/com.termux/files/home/Chromo/docs/M17.9-R2-ANDROID-ACE-PORT-DESIGN.md:40:- Do not invent a `libace_pipeline.so` target name; obtain the real target from
+/data/data/com.termux/files/home/Chromo/docs/M17.9-R2-ANDROID-ACE-PORT-DESIGN.md:51:  OpenHarmony/Linux-only runtime dependencies.
+/data/data/com.termux/files/home/Chromo/docs/M17.9-R1-SOLUTION-DESIGN.md:6:unbuildable in isolation. Its GN files import OpenHarmony build-system files and
+/data/data/com.termux/files/home/Chromo/docs/M17.9-R1-SOLUTION-DESIGN.md:12:1. Locate Chromo, the pinned Ace checkout, and likely OpenHarmony source roots.
+/data/data/com.termux/files/home/Chromo/docs/M17.9-R1-SOLUTION-DESIGN.md:14:3. Locate OpenHarmony build markers (`build.sh`, `.gn`, `DEPS`, product metadata).
+/data/data/com.termux/files/home/Chromo/docs/M17.9-R1-SOLUTION-DESIGN.md:31:A. a genuine OpenHarmony build root and a generated graph that exposes Ace targets;
+/data/data/com.termux/files/home/Chromo/include/chromo/api_compat.h:127:    bool registerModule(const std::string& namespaceName, const std::string& version, unsigned* assignedId = nullptr);
+/data/data/com.termux/files/home/Chromo/include/chromo/hap.h:97:    std::string resolution; // packaged, OpenHarmony system, platform system, unresolved
+/data/data/com.termux/files/home/Chromo/include/chromo/runtime.h:8:// The OpenHarmony ets_runtime VM executable (ark_js_vm); env CHROMO_ARK_VM.
+/data/data/com.termux/files/home/Chromo/include/chromo/calc_demo.h:4:// Source-faithful native compatibility surface for the public OpenHarmony
+
+===== INITIAL DIAGNOSTIC =====
+RESULT: At least one generated Ninja graph exists. Check its args.gn and listed Ace-related targets above; this alone does not prove Android compatibility.
+NEXT: Share this report file. Do not run guessed hb/gn target commands; target/product/toolchain must be selected from discovered source metadata.

@@ -1,0 +1,2 @@
+/data/data/com.termux/files/usr/bin/llvm-ar qc libchromo_arkziparchive.a CMakeFiles/chromo_arkziparchive.dir/__/third_party/arkcompiler_runtime_core/libziparchive/zip_archive.cpp.o
+/data/data/com.termux/files/usr/bin/llvm-ranlib libchromo_arkziparchive.a

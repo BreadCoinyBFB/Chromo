@@ -1,0 +1,8 @@
+{
+	"InstallScripts" : 
+	[
+		"/data/data/com.termux/files/home/Chromo/build-m14.7/cmake_install.cmake",
+		"/data/data/com.termux/files/home/Chromo/build-m14.7/arkcompiler/cmake_install.cmake"
+	],
+	"Parallel" : false
+}

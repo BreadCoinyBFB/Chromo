@@ -1,0 +1,9 @@
+{
+  // Stage-model module metadata (fixture)
+  "app": { "bundleName": "com.chromo.hello", "versionName": "1.0.0" },
+  "module": {
+    "name": "entry", "type": "entry", "mainElement": "EntryAbility",
+    "deviceTypes": ["tablet", "phone"],
+    "abilities": [ { "name": "EntryAbility", "srcEntry": "./ets/entryability/EntryAbility.ets", }, ],
+  },
+}

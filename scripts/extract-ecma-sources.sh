@@ -84,3 +84,11 @@ echo "extract: contexts found (path count):"; cut -f1 "$OUT/ecma_src_by_context.
 echo "extract: intl_sources=$(wc -l < "$OUT/ecma_intl_sources.txt")"
 echo "extract: candidates=$(wc -l < "$OUT/ecma_candidates.txt") kept=$(wc -l < "$OUT/ecma_sources.txt") missing_on_disk=$missing"
 echo "extract: wrote $OUT/ecma_sources.cmake"
+if [ "$missing" -ne 0 ]; then
+  echo "extract: refusing partial Ark runtime source graph ($missing missing source file(s))" >&2
+  exit 1
+fi
+if [ -s "$OUT/cc_unresolved.txt" ]; then
+  echo "extract: refusing partial common_components source graph ($(wc -l < "$OUT/cc_unresolved.txt") unresolved source(s)); see $OUT/cc_unresolved.txt" >&2
+  exit 1
+fi
